@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://abhiram15-mech.github.io/smart-looks-parlour/sitemap.xml
