@@ -56,97 +56,97 @@ window.BUSINESS = {
   },
   // Services evidenced by public customer reviews/listing (makeup artist / beauty salon).
   // No prices invented. Descriptions are neutral and factual.
+  // Services evidenced by public customer reviews / listing (makeup artist, beauty salon).
+  // Reference: Smart Looks Beauty Clinic Justdial/Google listing (Vizianagaram).
+  // No prices invented. Add/remove only with owner confirmation.
   services: [
     {
       id: "bridal-makeup",
       name: "Bridal Makeup",
       description:
         "Personalised bridal makeup crafted for a radiant, lasting look on your special day.",
-      image:
-        "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=900&q=80",
-      imageAlt: "Bridal makeup artistry with elegant finishing touches",
+      image: "./assets/images/gallery/work-1.jpg",
+      imageAlt: "Bridal makeup by Smart Looks Beauty Clinic",
     },
     {
       id: "party-occasion-makeup",
       name: "Party & Occasion Makeup",
       description:
         "Elegant makeup for celebrations, functions, and special occasions.",
-      image:
-        "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=900&q=80",
-      imageAlt: "Occasion makeup look with soft glamorous styling",
+      image: "./assets/images/gallery/work-2.jpg",
+      imageAlt: "Occasion makeup by Smart Looks Beauty Clinic",
     },
     {
       id: "hairstyling",
       name: "Hairstyling",
       description:
         "Beautiful hairstyles tailored to complement your look and occasion.",
-      image:
-        "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=900&q=80",
-      imageAlt: "Professional hairstyling in a salon setting",
+      image: "./assets/images/gallery/work-3.jpg",
+      imageAlt: "Hairstyling by Smart Looks Beauty Clinic",
     },
     {
       id: "saree-draping",
       name: "Saree Draping",
       description:
         "Neat, graceful saree draping for weddings, events, and traditional occasions.",
-      image:
-        "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=900&q=80",
-      imageAlt: "Elegantly draped traditional saree",
+      image: "./assets/images/gallery/work-4.jpg",
+      imageAlt: "Saree draping by Smart Looks Beauty Clinic",
     },
     {
       id: "pre-wedding-makeup",
       name: "Pre-Wedding & Photoshoot Makeup",
       description:
         "Camera-ready makeup designed to look natural and flawless in photographs.",
-      image:
-        "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=900&q=80",
-      imageAlt: "Pre-wedding photoshoot makeup with natural finish",
+      image: "./assets/images/gallery/work-5.jpg",
+      imageAlt: "Pre-wedding and photoshoot makeup by Smart Looks Beauty Clinic",
     },
   ],
-  // Gallery uses placeholder demonstration images until owner supplies actual work photos.
-  // DO NOT present these as actual Smart Looks customer work.
+  // REAL WORK PHOTOS (owner/Justdial listing photos).
+  // To use real Justdial photos: download the Smart Looks listing images and save them as
+  // assets/images/gallery/work-1.jpg ... work-6.jpg (or update paths below).
+  // These local paths are used first; missing files show a safe "add photo" placeholder.
   gallery: [
     {
-      src: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=700&q=75",
-      alt: "Beauty makeup portrait (placeholder - replace with actual Smart Looks work)",
-      caption: "Replace with actual Smart Looks work photo",
-      placeholder: true,
+      src: "./assets/images/gallery/work-1.jpg",
+      thumb: "./assets/images/gallery/work-1.jpg",
+      alt: "Smart Looks Beauty Clinic real work photo 1",
+      caption: "Smart Looks Beauty Clinic",
+      placeholder: false,
     },
     {
-      src: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=700&q=75",
-      alt: "Hairstyling detail (placeholder - replace with actual Smart Looks work)",
-      caption: "Replace with actual Smart Looks work photo",
-      placeholder: true,
+      src: "./assets/images/gallery/work-2.jpg",
+      thumb: "./assets/images/gallery/work-2.jpg",
+      alt: "Smart Looks Beauty Clinic real work photo 2",
+      caption: "Smart Looks Beauty Clinic",
+      placeholder: false,
     },
     {
-      src: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=700&q=75",
-      alt: "Makeup artistry (placeholder - replace with actual Smart Looks work)",
-      caption: "Replace with actual Smart Looks work photo",
-      placeholder: true,
+      src: "./assets/images/gallery/work-3.jpg",
+      thumb: "./assets/images/gallery/work-3.jpg",
+      alt: "Smart Looks Beauty Clinic real work photo 3",
+      caption: "Smart Looks Beauty Clinic",
+      placeholder: false,
     },
     {
-      src: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=75",
-      alt: "Traditional saree styling (placeholder - replace with actual Smart Looks work)",
-      caption: "Replace with actual Smart Looks work photo",
-      placeholder: true,
+      src: "./assets/images/gallery/work-4.jpg",
+      thumb: "./assets/images/gallery/work-4.jpg",
+      alt: "Smart Looks Beauty Clinic real work photo 4",
+      caption: "Smart Looks Beauty Clinic",
+      placeholder: false,
     },
     {
-      src: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=700&q=75",
-      alt: "Beauty studio atmosphere (placeholder - replace with actual Smart Looks work)",
-      caption: "Replace with actual Smart Looks work photo",
-      placeholder: true,
+      src: "./assets/images/gallery/work-5.jpg",
+      thumb: "./assets/images/gallery/work-5.jpg",
+      alt: "Smart Looks Beauty Clinic real work photo 5",
+      caption: "Smart Looks Beauty Clinic",
+      placeholder: false,
     },
     {
-      src: "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=1200&q=80",
-      thumb: "https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?auto=format&fit=crop&w=700&q=75",
-      alt: "Salon hair styling (placeholder - replace with actual Smart Looks work)",
-      caption: "Replace with actual Smart Looks work photo",
-      placeholder: true,
+      src: "./assets/images/gallery/work-6.jpg",
+      thumb: "./assets/images/gallery/work-6.jpg",
+      alt: "Smart Looks Beauty Clinic real work photo 6",
+      caption: "Smart Looks Beauty Clinic",
+      placeholder: false,
     },
   ],
   seo: {

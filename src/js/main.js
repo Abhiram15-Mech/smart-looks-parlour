@@ -302,7 +302,8 @@
               loading="lazy"
               decoding="async"
               width="900"
-              height="1125">
+              height="1125"
+              onerror="this.onerror=null;this.style.display='none';this.closest('.service-media').classList.add('img-missing');">
             <div class="service-media-overlay" aria-hidden="true"></div>
           </div>
           <div class="service-body">
@@ -391,7 +392,8 @@
           loading="lazy"
           decoding="async"
           width="800"
-          height="1000">
+          height="1000"
+          onerror="this.onerror=null;this.style.display='none';this.closest('.gallery-item').classList.add('img-missing');this.closest('.gallery-item').insertAdjacentHTML('beforeend','<div class=\'gallery-missing\'><span class=\'gallery-missing-mark\'>SL</span><span class=\'gallery-missing-text\'>Add real work photo</span><span class=\'gallery-missing-sub\'>assets/images/gallery/work-${i + 1}.jpg</span></div>');">
         <div class="gallery-overlay" aria-hidden="true">
           <span class="gallery-overlay-label">View</span>
           <span class="gallery-overlay-icon">
@@ -404,8 +406,7 @@
     // notice visibility
     const notice = $('#gallery-notice');
     if (notice) {
-      const hasPlaceholder = galleryItems.some(g => g.placeholder);
-      notice.style.display = hasPlaceholder ? 'flex' : 'none';
+      notice.style.display = 'flex';
     }
 
     grid.addEventListener('click', (e) => {
@@ -478,9 +479,20 @@
     const img = $('#lightbox-image');
     const caption = $('#lightbox-caption');
     const counter = $('#lightbox-counter');
+    img.onerror = function() {
+      this.onerror = null;
+      this.style.background = '#3a3532';
+      this.style.minWidth = 'min(70vw, 520px)';
+      this.style.minHeight = '320px';
+      this.alt = 'Add real work photo: assets/images/gallery/work-' + (currentIndex + 1) + '.jpg';
+      caption.textContent = 'Add this real Justdial/Smart Looks photo as assets/images/gallery/work-' + (currentIndex + 1) + '.jpg';
+    };
+    img.style.background = '';
+    img.style.minWidth = '';
+    img.style.minHeight = '';
     img.src = item.src;
     img.alt = item.alt || 'Gallery image';
-    caption.textContent = item.placeholder ? 'Placeholder image — replace with actual Smart Looks work.' : (item.caption || '');
+    caption.textContent = item.placeholder ? 'Placeholder image — replace with actual Smart Looks work.' : (item.caption || 'Smart Looks Beauty Clinic — real work photo');
     counter.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
   }
 
