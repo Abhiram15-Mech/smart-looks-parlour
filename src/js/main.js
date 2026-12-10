@@ -297,13 +297,13 @@
           <div class="service-media">
             <img
               class="service-image"
-              src="${escapeHtml(s.image)}"
+              src="${escapeHtml((s.image || '').replace(/\.svg$/i, '.jpg'))}"
               alt="${escapeHtml(s.imageAlt || s.name)}"
               loading="lazy"
               decoding="async"
               width="900"
               height="1125"
-              onerror="this.onerror=null;this.style.display='none';this.closest('.service-media').classList.add('img-missing');">
+              onerror="this.onerror=null;this.src='${escapeHtml(s.image)}';">
             <div class="service-media-overlay" aria-hidden="true"></div>
           </div>
           <div class="service-body">
@@ -387,13 +387,13 @@
         ${badge}
         <img
           class="gallery-image"
-          src="${escapeHtml(item.thumb || item.src)}"
+          src="${escapeHtml(item.realSrc || item.thumb || item.src)}"
           alt="${escapeHtml(item.alt || 'Smart Looks gallery image')}"
           loading="lazy"
           decoding="async"
           width="800"
           height="1000"
-          onerror="this.onerror=null;this.style.display='none';this.closest('.gallery-item').classList.add('img-missing');this.closest('.gallery-item').insertAdjacentHTML('beforeend','<div class=\'gallery-missing\'><span class=\'gallery-missing-mark\'>SL</span><span class=\'gallery-missing-text\'>Add real work photo</span><span class=\'gallery-missing-sub\'>assets/images/gallery/work-${i + 1}.jpg</span></div>');">
+          onerror="this.onerror=null;this.src='${escapeHtml(item.thumb || item.src)}';">
         <div class="gallery-overlay" aria-hidden="true">
           <span class="gallery-overlay-label">View</span>
           <span class="gallery-overlay-icon">
@@ -481,16 +481,16 @@
     const counter = $('#lightbox-counter');
     img.onerror = function() {
       this.onerror = null;
+      if (item.src && this.src !== new URL(item.src, window.location.href).href) {
+        this.src = item.src;
+        return;
+      }
       this.style.background = '#3a3532';
-      this.style.minWidth = 'min(70vw, 520px)';
-      this.style.minHeight = '320px';
-      this.alt = 'Add real work photo: assets/images/gallery/work-' + (currentIndex + 1) + '.jpg';
-      caption.textContent = 'Add this real Justdial/Smart Looks photo as assets/images/gallery/work-' + (currentIndex + 1) + '.jpg';
     };
     img.style.background = '';
     img.style.minWidth = '';
     img.style.minHeight = '';
-    img.src = item.src;
+    img.src = item.realSrc || item.src;
     img.alt = item.alt || 'Gallery image';
     caption.textContent = item.placeholder ? 'Placeholder image — replace with actual Smart Looks work.' : (item.caption || 'Smart Looks Beauty Clinic — real work photo');
     counter.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
@@ -670,6 +670,21 @@
     if (Number.isNaN(dt.getTime())) return isoDate;
     return dt.toLocaleDateString('en-IN', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
   }
+  function initRealImages() {
+    // For images with data-real-src: try loading the real JPG; if it loads, swap it in.
+    const imgs = $$('img[data-real-src]');
+    imgs.forEach(img => {
+      const real = img.getAttribute('data-real-src');
+      if (!real) return;
+      const probe = new Image();
+      probe.onload = function() {
+        img.src = real;
+        img.classList.remove('is-placeholder');
+      };
+      probe.src = real;
+    });
+  }
+
   // ---------- MISC ----------
   function initFooterYear() {
     const y = $('#footer-year');
@@ -713,6 +728,7 @@
     initFooterYear();
     initServiceCardPrefillOnHash();
     initConfigWarning();
+    initRealImages();
   }
 
   if (document.readyState === 'loading') {

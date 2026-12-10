@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" role="img" aria-label="Saree Draping - photo placeholder">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#501C2B"/><stop offset="55%" stop-color="#35121D"/><stop offset="100%" stop-color="#6A3A45"/></linearGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  <ellipse cx="280" cy="320" rx="300" ry="220" fill="#C6A16B" opacity="0.10"/>
+  <ellipse cx="940" cy="1180" rx="340" ry="260" fill="#E8D5C8" opacity="0.08"/>
+  <rect x="70" y="70" width="1060" height="1360" fill="none" stroke="#C6A16B" opacity="0.28"/>
+  <rect x="92" y="92" width="1016" height="1316" fill="none" stroke="#E8D5C8" opacity="0.10"/>
+  <text x="600" y="700" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="210" fill="#E8D5C8" opacity="0.12">SL</text>
+  <text x="600" y="820" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-size="62" fill="#F8F3ED" letter-spacing="4">Saree Draping</text>
+  <line x1="430" y1="875" x2="770" y2="875" stroke="#C6A16B" stroke-width="1.5" opacity="0.9"/>
+  <text x="600" y="940" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" fill="#E9C9CE" letter-spacing="6">REAL PHOTO PLACEHOLDER</text>
+  <text x="600" y="985" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="16" fill="#D8CFC8" letter-spacing="2">Add real Justdial photo: work-4.jpg</text>
+  <text x="600" y="1360" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#C6A16B" letter-spacing="4" opacity="0.8">SMART LOOKS BEAUTY CLINIC • VIZIANAGARAM</text>
+</svg>
