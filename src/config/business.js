@@ -50,9 +50,9 @@ window.BUSINESS = {
   mapEmbedUrl:
     "https://www.google.com/maps?q=18.1022307,83.4151664&z=17&output=embed",
   social: {
-    // Add verified social links only.
-    instagram: "",
-    facebook: "",
+    instagram: "https://www.instagram.com/vanitha.kiran/",
+    instagramHandle: "@vanitha.kiran",
+    facebook: "https://www.facebook.com/vanitharoyale.rayudu/",
   },
   // Services evidenced by public customer reviews/listing (makeup artist / beauty salon).
   // No prices invented. Descriptions are neutral and factual.

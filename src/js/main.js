@@ -128,6 +128,10 @@
       setWhatsAppLink(el, service);
     });
 
+    // instagram links
+    const ig = (BUSINESS.social && BUSINESS.social.instagram) ? BUSINESS.social.instagram : 'https://www.instagram.com/vanitha.kiran/';
+    $$('.js-instagram-link').forEach(el => { el.setAttribute('href', ig); el.setAttribute('target','_blank'); el.setAttribute('rel','noopener noreferrer'); });
+
     // footer whatsapp
     const footerWa = $('#footer-whatsapp');
     if (footerWa) setWhatsAppLink(footerWa, '');
