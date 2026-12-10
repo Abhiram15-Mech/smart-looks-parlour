@@ -65,7 +65,7 @@ window.BUSINESS = {
       name: "Bridal Makeup",
       description:
         "Personalised bridal makeup crafted for a radiant, lasting look on your special day.",
-      image: "./assets/images/gallery/work-1.svg",
+      image: "./assets/images/services/bridal-makeup.jpg",
       imageAlt: "Bridal makeup by Smart Looks Beauty Clinic",
     },
     {
@@ -73,7 +73,7 @@ window.BUSINESS = {
       name: "Party & Occasion Makeup",
       description:
         "Elegant makeup for celebrations, functions, and special occasions.",
-      image: "./assets/images/gallery/work-2.svg",
+      image: "./assets/images/services/party-makeup.jpg",
       imageAlt: "Occasion makeup by Smart Looks Beauty Clinic",
     },
     {
@@ -81,7 +81,7 @@ window.BUSINESS = {
       name: "Hairstyling",
       description:
         "Beautiful hairstyles tailored to complement your look and occasion.",
-      image: "./assets/images/gallery/work-3.svg",
+      image: "./assets/images/services/hairstyling.jpg",
       imageAlt: "Hairstyling by Smart Looks Beauty Clinic",
     },
     {
@@ -89,7 +89,7 @@ window.BUSINESS = {
       name: "Saree Draping",
       description:
         "Neat, graceful saree draping for weddings, events, and traditional occasions.",
-      image: "./assets/images/gallery/work-4.svg",
+      image: "./assets/images/services/saree-draping.jpg",
       imageAlt: "Saree draping by Smart Looks Beauty Clinic",
     },
     {
@@ -97,62 +97,49 @@ window.BUSINESS = {
       name: "Pre-Wedding & Photoshoot Makeup",
       description:
         "Camera-ready makeup designed to look natural and flawless in photographs.",
-      image: "./assets/images/gallery/work-5.svg",
+      image: "./assets/images/services/pre-wedding.jpg",
       imageAlt: "Pre-wedding and photoshoot makeup by Smart Looks Beauty Clinic",
     },
   ],
-  // REAL WORK PHOTOS (owner/Justdial listing photos).
-  // To use real Justdial photos: download the Smart Looks listing images and save them as
-  // assets/images/gallery/work-1.jpg ... work-6.jpg (or update paths below).
-  // These local paths are used first; missing files show a safe "add photo" placeholder.
+  // REAL WORK PHOTOS sourced from the Smart Looks Beauty Clinic Justdial listing.
+  // Source listing: https://www.justdial.com/Vizianagaram/Smart-Looks-Beauty-Clinic-Near-Puvvada-School-Balaji-Nagar/9999P8922-8922-180303101349-W6W9_BZDET
+  // Files stored locally in assets/images/gallery/ for reliable loading.
   gallery: [
     {
-      src: "./assets/images/gallery/work-1.svg",
-      thumb: "./assets/images/gallery/work-1.svg",
-      alt: "Bridal makeup service at Smart Looks Beauty Clinic (replace with real Justdial photo)",
-      caption: "Replace with real Smart Looks work photo (work-1.jpg)",
-      placeholder: true,
-      realSrc: "./assets/images/gallery/work-1.jpg",
+      src: "./assets/images/gallery/work-1.jpg",
+      thumb: "./assets/images/gallery/work-1.jpg",
+      alt: "Smart Looks Beauty Clinic — real Justdial listing photo 1",
+      caption: "Smart Looks Beauty Clinic (Justdial listing photo)",
     },
     {
-      src: "./assets/images/gallery/work-2.svg",
-      thumb: "./assets/images/gallery/work-2.svg",
-      alt: "Party and occasion makeup at Smart Looks Beauty Clinic (replace with real Justdial photo)",
-      caption: "Replace with real Smart Looks work photo (work-2.jpg)",
-      placeholder: true,
-      realSrc: "./assets/images/gallery/work-2.jpg",
+      src: "./assets/images/gallery/work-2.jpg",
+      thumb: "./assets/images/gallery/work-2.jpg",
+      alt: "Smart Looks Beauty Clinic — real Justdial listing photo 2",
+      caption: "Smart Looks Beauty Clinic (Justdial listing photo)",
     },
     {
-      src: "./assets/images/gallery/work-3.svg",
-      thumb: "./assets/images/gallery/work-3.svg",
-      alt: "Hairstyling at Smart Looks Beauty Clinic (replace with real Justdial photo)",
-      caption: "Replace with real Smart Looks work photo (work-3.jpg)",
-      placeholder: true,
-      realSrc: "./assets/images/gallery/work-3.jpg",
+      src: "./assets/images/gallery/work-3.jpg",
+      thumb: "./assets/images/gallery/work-3.jpg",
+      alt: "Smart Looks Beauty Clinic — real Justdial listing photo 3",
+      caption: "Smart Looks Beauty Clinic (Justdial listing photo)",
     },
     {
-      src: "./assets/images/gallery/work-4.svg",
-      thumb: "./assets/images/gallery/work-4.svg",
-      alt: "Saree draping at Smart Looks Beauty Clinic (replace with real Justdial photo)",
-      caption: "Replace with real Smart Looks work photo (work-4.jpg)",
-      placeholder: true,
-      realSrc: "./assets/images/gallery/work-4.jpg",
+      src: "./assets/images/gallery/work-4.jpg",
+      thumb: "./assets/images/gallery/work-4.jpg",
+      alt: "Smart Looks Beauty Clinic — real Justdial listing photo 4",
+      caption: "Smart Looks Beauty Clinic (Justdial listing photo)",
     },
     {
-      src: "./assets/images/gallery/work-5.svg",
-      thumb: "./assets/images/gallery/work-5.svg",
-      alt: "Pre-wedding and photoshoot makeup at Smart Looks Beauty Clinic (replace with real Justdial photo)",
-      caption: "Replace with real Smart Looks work photo (work-5.jpg)",
-      placeholder: true,
-      realSrc: "./assets/images/gallery/work-5.jpg",
+      src: "./assets/images/gallery/work-5.jpg",
+      thumb: "./assets/images/gallery/work-5.jpg",
+      alt: "Smart Looks Beauty Clinic — real Justdial listing photo 5",
+      caption: "Smart Looks Beauty Clinic (Justdial listing photo)",
     },
     {
-      src: "./assets/images/gallery/work-6.svg",
-      thumb: "./assets/images/gallery/work-6.svg",
-      alt: "Smart Looks Beauty Clinic beauty service (replace with real Justdial photo)",
-      caption: "Replace with real Smart Looks work photo (work-6.jpg)",
-      placeholder: true,
-      realSrc: "./assets/images/gallery/work-6.jpg",
+      src: "./assets/images/gallery/work-6.jpg",
+      thumb: "./assets/images/gallery/work-6.jpg",
+      alt: "Smart Looks Beauty Clinic — real Justdial listing photo 6",
+      caption: "Smart Looks Beauty Clinic (Justdial listing photo)",
     },
   ],
   seo: {

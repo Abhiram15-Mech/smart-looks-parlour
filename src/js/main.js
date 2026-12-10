@@ -303,7 +303,7 @@
               decoding="async"
               width="900"
               height="1125"
-              onerror="this.onerror=null;this.src='${escapeHtml(s.image)}';">
+ >
             <div class="service-media-overlay" aria-hidden="true"></div>
           </div>
           <div class="service-body">
@@ -387,13 +387,12 @@
         ${badge}
         <img
           class="gallery-image"
-          src="${escapeHtml(item.realSrc || item.thumb || item.src)}"
+          src="${escapeHtml(item.thumb || item.src)}"
           alt="${escapeHtml(item.alt || 'Smart Looks gallery image')}"
           loading="lazy"
           decoding="async"
           width="800"
-          height="1000"
-          onerror="this.onerror=null;this.src='${escapeHtml(item.thumb || item.src)}';">
+          height="1000">
         <div class="gallery-overlay" aria-hidden="true">
           <span class="gallery-overlay-label">View</span>
           <span class="gallery-overlay-icon">
@@ -479,20 +478,10 @@
     const img = $('#lightbox-image');
     const caption = $('#lightbox-caption');
     const counter = $('#lightbox-counter');
-    img.onerror = function() {
-      this.onerror = null;
-      if (item.src && this.src !== new URL(item.src, window.location.href).href) {
-        this.src = item.src;
-        return;
-      }
-      this.style.background = '#3a3532';
-    };
-    img.style.background = '';
-    img.style.minWidth = '';
-    img.style.minHeight = '';
-    img.src = item.realSrc || item.src;
+    img.onerror = null;
+    img.src = item.src;
     img.alt = item.alt || 'Gallery image';
-    caption.textContent = item.placeholder ? 'Placeholder image — replace with actual Smart Looks work.' : (item.caption || 'Smart Looks Beauty Clinic — real work photo');
+    caption.textContent = item.caption || 'Smart Looks Beauty Clinic';
     counter.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
   }
 
