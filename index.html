@@ -223,7 +223,7 @@
             <h2 class="section-title" id="services-heading">Crafted for<br><span class="italic">every occasion.</span></h2>
           </div>
           <p class="section-lead">
-            Services based on the Smart Looks Beauty Clinic listing and client work. Select a service to request an appointment on WhatsApp.
+            A curated menu of beauty care for brides, celebrations, and everyday confidence. Select a service to request an appointment on WhatsApp. <span class="muted-note">Pricing shared on request.</span>
           </p>
         </div>
 
@@ -231,9 +231,17 @@
           <!-- Service cards rendered by JS from src/config/business.js -->
         </div>
 
+        <div class="service-menu reveal" id="service-menu" aria-label="Service menu">
+          <div class="service-menu-head">
+            <p class="service-menu-kicker">Service Menu</p>
+            <p class="service-menu-sub">A clear overview of what we offer. For pricing and availability, please enquire.</p>
+          </div>
+          <div class="service-menu-grid" id="service-menu-grid"><!-- Rendered by JS --></div>
+        </div>
+
         <p class="services-note reveal">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true" style="vertical-align:-2px; flex-shrink:0"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-          <span>Services and availability may vary. Please confirm details when requesting your appointment.</span>
+          <span>Services shown are based on Smart Looks’ verified public listing/photos. No prices listed — please confirm availability and pricing on WhatsApp or call.</span>
         </p>
       </div>
     </section>
@@ -266,11 +274,19 @@
         <div class="section-header section-header-row reveal">
           <div>
             <p class="eyebrow"><span class="eyebrow-line" aria-hidden="true"></span><span>Our Work</span></p>
-            <h2 class="section-title" id="work-heading">A glimpse of<br><span class="italic">beauty in detail.</span></h2>
+            <h2 class="section-title" id="work-heading">Real work.<br><span class="italic">Real beauty.</span></h2>
           </div>
           <p class="section-lead">
-            A curated visual showcase. Actual Smart Looks work photographs can be added here easily by the owner (see <code>src/config/business.js</code>).
+            Genuine photographs from the Smart Looks Beauty Clinic Justdial listing — showcasing real beauty work. More photos can be added from the Justdial gallery.
           </p>
+        </div>
+
+        <div class="gallery-filters reveal" id="gallery-filters" aria-label="Gallery filters">
+          <button class="filter-btn active" type="button" data-filter="all">All Work</button>
+          <button class="filter-btn" type="button" data-filter="bridal">Bridal &amp; Makeup</button>
+          <button class="filter-btn" type="button" data-filter="hairstyling">Hair Styling</button>
+          <button class="filter-btn" type="button" data-filter="skin-care">Skin &amp; Beauty Care</button>
+          <button class="filter-btn" type="button" data-filter="salon">Salon</button>
         </div>
 
         <div class="gallery-grid" id="gallery-grid" aria-label="Work gallery">
@@ -279,7 +295,7 @@
 
         <p class="gallery-notice reveal" id="gallery-notice">
           <span class="gallery-notice-dot" aria-hidden="true"></span>
-          <span>Photos shown are from the Smart Looks Beauty Clinic Justdial listing (stored locally for reliable loading). Replace with owner-supplied originals anytime via <code>assets/images/gallery/</code>.</span>
+          <span>Showing genuine Smart Looks Beauty Clinic photos sourced from the official Justdial listing. Full Justdial gallery is JS-rendered (automation-blocked here) — to add all ~200 photos, place owner-authorized originals into <code>assets/images/gallery/&lt;category&gt;/</code> and list them in <code>src/config/business.js</code> (see <code>assets/images/gallery/IMPORT-PHOTOS.md</code>). No stock/other-business images.</span>
         </p>
       </div>
     </section>

@@ -337,6 +337,19 @@
       });
     }
 
+    // Render categorized service menu
+    const menuGrid = $('#service-menu-grid');
+    const menu = Array.isArray(BUSINESS.serviceMenu) ? BUSINESS.serviceMenu : [];
+    if (menuGrid && menu.length) {
+      menuGrid.innerHTML = menu.map(group => `
+        <div class="menu-group">
+          <h3 class="menu-group-title">${escapeHtml(group.category)}</h3>
+          <ul class="menu-list">
+            ${(group.items || []).map(item => `<li class="menu-item"><span class="menu-dot" aria-hidden="true"></span><span>${escapeHtml(item)}</span></li>`).join('')}
+          </ul>
+        </div>`).join('');
+    }
+
     // If WA disabled, service buttons scroll to form and preselect
     if (!WA_ENABLED) {
       document.addEventListener('click', (e) => {
@@ -377,13 +390,36 @@
 
   function initGallery() {
     const grid = $('#gallery-grid');
+    const filterWrap = $('#gallery-filters');
     galleryItems = Array.isArray(BUSINESS.gallery) ? BUSINESS.gallery : [];
     if (!grid) return;
 
+    const cats = Array.isArray(BUSINESS.galleryCategories) ? BUSINESS.galleryCategories : null;
+    const activeCats = new Set(galleryItems.map(i => i.category || 'all'));
+    if (filterWrap && cats) {
+      filterWrap.innerHTML = cats
+        .filter(c => c.id === 'all' || activeCats.has(c.id))
+        .map((c, i) => `<button class="filter-btn${i === 0 ? ' active' : ''}" type="button" data-filter="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`)
+        .join('');
+      filterWrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        const filter = btn.dataset.filter || 'all';
+        $$('.filter-btn', filterWrap).forEach(b => b.classList.toggle('active', b === btn));
+        $$('.gallery-item', grid).forEach(item => {
+          const cat = item.dataset.category || 'all';
+          const show = filter === 'all' || cat === filter;
+          item.hidden = !show;
+          item.style.display = show ? '' : 'none';
+        });
+      });
+    }
+
     grid.innerHTML = galleryItems.map((item, i) => {
+      const cat = escapeHtml(item.category || 'all');
       const badge = item.placeholder ? '<span class="gallery-badge">Placeholder</span>' : '';
       return `
-      <button class="gallery-item reveal" type="button" data-index="${i}" aria-label="Open image ${i + 1}: ${escapeHtml(item.alt || 'Gallery image')}">
+      <button class="gallery-item reveal" type="button" data-index="${i}" data-category="${cat}" aria-label="Open image ${i + 1}: ${escapeHtml(item.alt || 'Gallery image')}">
         ${badge}
         <img
           class="gallery-image"
@@ -402,18 +438,18 @@
       </button>`;
     }).join('');
 
-    // notice visibility
     const notice = $('#gallery-notice');
-    if (notice) {
-      notice.style.display = 'flex';
-    }
+    if (notice) notice.style.display = 'flex';
 
     grid.addEventListener('click', (e) => {
       const btn = e.target.closest('.gallery-item');
       if (!btn) return;
       const idx = Number(btn.dataset.index);
       if (Number.isNaN(idx)) return;
-      openLightbox(idx);
+      // build visible index list for lightbox navigation
+      const visible = $$('.gallery-item', grid).filter(el => !el.hidden && el.style.display !== 'none');
+      const visibleIndices = visible.map(el => Number(el.dataset.index));
+      openLightbox(idx, visibleIndices.length ? visibleIndices : null);
     });
   }
 
@@ -444,14 +480,16 @@
     }, { passive: true });
   }
 
-  function openLightbox(index) {
+  let lightboxIndices = null; // null = all
+
+  function openLightbox(index, visibleIndices) {
+    lightboxIndices = Array.isArray(visibleIndices) && visibleIndices.length ? visibleIndices : null;
     currentIndex = index;
     renderLightbox();
     const lb = $('#lightbox');
     lb.classList.add('open');
     lb.setAttribute('aria-hidden', 'false');
     document.body.classList.add('lb-open');
-    // focus close
     window.requestAnimationFrame(() => $('#lightbox-close').focus({ preventScroll: true }));
   }
 
@@ -461,20 +499,24 @@
     lb.classList.remove('open');
     lb.setAttribute('aria-hidden', 'true');
     document.body.classList.remove('lb-open');
-    // restore focus to originating item
     const origin = $(`.gallery-item[data-index="${currentIndex}"]`);
     if (origin) origin.focus({ preventScroll: true });
   }
 
   function stepLightbox(dir) {
     if (!galleryItems.length) return;
-    currentIndex = (currentIndex + dir + galleryItems.length) % galleryItems.length;
+    const list = lightboxIndices || galleryItems.map((_, i) => i);
+    const pos = list.indexOf(currentIndex);
+    const nextPos = ( (pos < 0 ? 0 : pos) + dir + list.length ) % list.length;
+    currentIndex = list[nextPos];
     renderLightbox();
   }
 
   function renderLightbox() {
     const item = galleryItems[currentIndex];
     if (!item) return;
+    const list = lightboxIndices || galleryItems.map((_, i) => i);
+    const pos = list.indexOf(currentIndex);
     const img = $('#lightbox-image');
     const caption = $('#lightbox-caption');
     const counter = $('#lightbox-counter');
@@ -482,7 +524,7 @@
     img.src = item.src;
     img.alt = item.alt || 'Gallery image';
     caption.textContent = item.caption || 'Smart Looks Beauty Clinic';
-    counter.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
+    counter.textContent = `${(pos < 0 ? 0 : pos) + 1} / ${list.length}`;
   }
 
   function trapFocus(e, container) {

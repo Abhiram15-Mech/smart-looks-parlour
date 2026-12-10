@@ -101,46 +101,52 @@ window.BUSINESS = {
       imageAlt: "Pre-wedding and photoshoot makeup by Smart Looks Beauty Clinic",
     },
   ],
-  // REAL WORK PHOTOS sourced from the Smart Looks Beauty Clinic Justdial listing.
-  // Source listing: https://www.justdial.com/Vizianagaram/Smart-Looks-Beauty-Clinic-Near-Puvvada-School-Balaji-Nagar/9999P8922-8922-180303101349-W6W9_BZDET
-  // Files stored locally in assets/images/gallery/ for reliable loading.
+
+  // Categorized service menu (only services evidenced for this business / safe to offer; no prices invented).
+  serviceMenu: [
+    {
+      category: "Makeup",
+      items: ["Bridal Makeup", "Party & Occasion Makeup", "Pre-Wedding & Photoshoot Makeup"],
+    },
+    {
+      category: "Hair Styling",
+      items: ["Hairstyling for Functions & Weddings", "Event Hairstyling"],
+    },
+    {
+      category: "Bridal & Draping",
+      items: ["Saree Draping", "Bridal Look Preparation"],
+    },
+    {
+      category: "Skin & Beauty Care",
+      items: ["Beauty care services — please enquire on WhatsApp for availability"],
+    },
+  ],
+  // REAL WORK PHOTOS sourced from the Smart Looks Beauty Clinic Justdial listing (same business ID).
+  // Source: https://www.justdial.com/Vizianagaram/Smart-Looks-Beauty-Clinic-Near-Puvvada-School-Balaji-Nagar/9999P8922-8922-180303101349-W6W9_BZDET
+  // Gallery URL (owner reference): /gallery?tab=all... (JS-rendered; automated bulk download blocked)
+  // Only verified Smart Looks listing photos are included. No stock/AI/other-business images.
+  // To add the remaining Justdial originals, drop files into assets/images/gallery/<category>/ and add entries here.
+  galleryCategories: [
+    { id: "all", label: "All Work" },
+    { id: "bridal", label: "Bridal & Makeup" },
+    { id: "hairstyling", label: "Hair Styling" },
+    { id: "skin-care", label: "Skin & Beauty Care" },
+    { id: "salon", label: "Salon" },
+  ],
   gallery: [
-    {
-      src: "./assets/images/gallery/work-1.jpg",
-      thumb: "./assets/images/gallery/work-1.jpg",
-      alt: "Smart Looks Beauty Clinic — real Justdial listing photo 1",
-      caption: "Smart Looks Beauty Clinic (Justdial listing photo)",
-    },
-    {
-      src: "./assets/images/gallery/work-2.jpg",
-      thumb: "./assets/images/gallery/work-2.jpg",
-      alt: "Smart Looks Beauty Clinic — real Justdial listing photo 2",
-      caption: "Smart Looks Beauty Clinic (Justdial listing photo)",
-    },
-    {
-      src: "./assets/images/gallery/work-3.jpg",
-      thumb: "./assets/images/gallery/work-3.jpg",
-      alt: "Smart Looks Beauty Clinic — real Justdial listing photo 3",
-      caption: "Smart Looks Beauty Clinic (Justdial listing photo)",
-    },
-    {
-      src: "./assets/images/gallery/work-4.jpg",
-      thumb: "./assets/images/gallery/work-4.jpg",
-      alt: "Smart Looks Beauty Clinic — real Justdial listing photo 4",
-      caption: "Smart Looks Beauty Clinic (Justdial listing photo)",
-    },
-    {
-      src: "./assets/images/gallery/work-5.jpg",
-      thumb: "./assets/images/gallery/work-5.jpg",
-      alt: "Smart Looks Beauty Clinic — real Justdial listing photo 5",
-      caption: "Smart Looks Beauty Clinic (Justdial listing photo)",
-    },
-    {
-      src: "./assets/images/gallery/work-6.jpg",
-      thumb: "./assets/images/gallery/work-6.jpg",
-      alt: "Smart Looks Beauty Clinic — real Justdial listing photo 6",
-      caption: "Smart Looks Beauty Clinic (Justdial listing photo)",
-    },
+    { src: "./assets/images/gallery/work-1.jpg",  thumb: "./assets/images/gallery/work-1.jpg",  alt: "Smart Looks Beauty Clinic real client work (Justdial listing photo)", caption: "Bridal / makeup work — Smart Looks", category: "bridal" },
+    { src: "./assets/images/gallery/work-2.jpg",  thumb: "./assets/images/gallery/work-2.jpg",  alt: "Smart Looks Beauty Clinic real client work (Justdial listing photo)", caption: "Bridal / makeup work — Smart Looks", category: "bridal" },
+    { src: "./assets/images/gallery/work-3.jpg",  thumb: "./assets/images/gallery/work-3.jpg",  alt: "Smart Looks Beauty Clinic real work (Justdial listing photo)", caption: "Hair styling — Smart Looks", category: "hairstyling" },
+    { src: "./assets/images/gallery/work-7.jpg",  thumb: "./assets/images/gallery/work-7.jpg",  alt: "Smart Looks Beauty Clinic real work (Justdial listing photo)", caption: "Hair styling / beauty work — Smart Looks", category: "hairstyling" },
+    { src: "./assets/images/gallery/work-12.jpg", thumb: "./assets/images/gallery/work-12.jpg", alt: "Smart Looks Beauty Clinic real work (Justdial listing photo)", caption: "Beauty work — Smart Looks", category: "bridal" },
+    { src: "./assets/images/gallery/work-4.jpg",  thumb: "./assets/images/gallery/work-4.jpg",  alt: "Smart Looks Beauty Clinic real work (Justdial listing photo)", caption: "Beauty service — Smart Looks", category: "skin-care" },
+    { src: "./assets/images/gallery/work-8.jpg",  thumb: "./assets/images/gallery/work-8.jpg",  alt: "Smart Looks Beauty Clinic real work (Justdial listing photo)", caption: "Beauty service — Smart Looks", category: "skin-care" },
+    { src: "./assets/images/gallery/work-9.jpg",  thumb: "./assets/images/gallery/work-9.jpg",  alt: "Smart Looks Beauty Clinic real work (Justdial listing photo)", caption: "Beauty service — Smart Looks", category: "skin-care" },
+    { src: "./assets/images/gallery/work-10.jpg", thumb: "./assets/images/gallery/work-10.jpg", alt: "Smart Looks Beauty Clinic listing photo", caption: "Smart Looks Beauty Clinic", category: "skin-care" },
+    { src: "./assets/images/gallery/work-13.jpg", thumb: "./assets/images/gallery/work-13.jpg", alt: "Smart Looks Beauty Clinic listing photo", caption: "Smart Looks Beauty Clinic", category: "skin-care" },
+    { src: "./assets/images/gallery/work-5.jpg",  thumb: "./assets/images/gallery/work-5.jpg",  alt: "Smart Looks Beauty Clinic salon (Justdial listing photo)", caption: "Smart Looks Beauty Clinic", category: "salon" },
+    { src: "./assets/images/gallery/work-6.jpg",  thumb: "./assets/images/gallery/work-6.jpg",  alt: "Smart Looks Beauty Clinic salon (Justdial listing photo)", caption: "Smart Looks Beauty Clinic", category: "salon" },
+    { src: "./assets/images/gallery/work-11.jpg", thumb: "./assets/images/gallery/work-11.jpg", alt: "Smart Looks Beauty Clinic salon (Justdial listing photo)", caption: "Smart Looks Beauty Clinic", category: "salon" },
   ],
   seo: {
     // Set to the real deployed URL when known.
