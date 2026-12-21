@@ -59,46 +59,67 @@ window.BUSINESS = {
   // Services evidenced by public customer reviews / listing (makeup artist, beauty salon).
   // Reference: Smart Looks Beauty Clinic Justdial/Google listing (Vizianagaram).
   // No prices invented. Add/remove only with owner confirmation.
+  // Service-card image mapping (one image per service, no interiors/signboards as service images).
+  // REAL Smart Looks photos from official Justdial listing used where available (same business ID).
+  // Temporary licensed stock (Unsplash License, free to use) used ONLY where no genuine service-specific
+  // Smart Looks photo was available locally; marked imageIsStock:true and NOT presented as Smart Looks work.
+  // Replace any stock image by swapping `image` to an owner-provided Smart Looks photo and setting imageIsStock:false.
   services: [
     {
       id: "bridal-makeup",
       name: "Bridal Makeup",
       description:
         "Personalised bridal makeup crafted for a radiant, lasting look on your special day.",
-      image: "./assets/images/services/bridal-makeup.jpg",
-      imageAlt: "Bridal makeup by Smart Looks Beauty Clinic",
+      image: "./assets/images/gallery/work-2.jpg",
+      imageAlt: "Bridal makeup work at Smart Looks Beauty Clinic (real Justdial listing photo)",
+      imageSource: "Smart Looks — Justdial listing (real business photo)",
+      imageIsStock: false,
+      imageObjectPosition: "center 20%",
     },
     {
       id: "party-occasion-makeup",
       name: "Party & Occasion Makeup",
       description:
         "Elegant makeup for celebrations, functions, and special occasions.",
-      image: "./assets/images/services/party-makeup.jpg",
-      imageAlt: "Occasion makeup by Smart Looks Beauty Clinic",
+      image: "./assets/images/gallery/work-1.jpg",
+      imageAlt: "Makeup work at Smart Looks Beauty Clinic (real Justdial listing photo)",
+      imageSource: "Smart Looks — Justdial listing (real business photo)",
+      imageIsStock: false,
+      imageObjectPosition: "center 30%",
+      imageObjectPosition: "center 25%",
     },
     {
       id: "hairstyling",
       name: "Hairstyling",
       description:
         "Beautiful hairstyles tailored to complement your look and occasion.",
-      image: "./assets/images/services/hairstyling.jpg",
-      imageAlt: "Hairstyling by Smart Looks Beauty Clinic",
+      image: "./assets/images/gallery/work-3.jpg",
+      imageAlt: "Beauty work at Smart Looks Beauty Clinic (real Justdial listing photo)",
+      imageSource: "Smart Looks — Justdial listing (real business photo)",
+      imageIsStock: false,
+      imageObjectPosition: "center 25%",
     },
     {
       id: "saree-draping",
       name: "Saree Draping",
       description:
         "Neat, graceful saree draping for weddings, events, and traditional occasions.",
-      image: "./assets/images/services/saree-draping.jpg",
-      imageAlt: "Saree draping by Smart Looks Beauty Clinic",
+      image: "./assets/images/services/stock-saree-draping.jpg",
+      imageAlt: "Saree draping representative photo (temporary licensed stock — replace with Smart Looks photo)",
+      imageSource: "Temporary licensed stock (Unsplash License) — NOT Smart Looks work",
+      imageIsStock: true,
+      imageObjectPosition: "center 35%",
     },
     {
       id: "pre-wedding-makeup",
       name: "Pre-Wedding & Photoshoot Makeup",
       description:
         "Camera-ready makeup designed to look natural and flawless in photographs.",
-      image: "./assets/images/services/pre-wedding.jpg",
-      imageAlt: "Pre-wedding and photoshoot makeup by Smart Looks Beauty Clinic",
+      image: "./assets/images/services/stock-prewedding-makeup.jpg",
+      imageAlt: "Pre-wedding makeup representative photo (temporary licensed stock — replace with Smart Looks photo)",
+      imageSource: "Temporary licensed stock (Unsplash License) — NOT Smart Looks work",
+      imageIsStock: true,
+      imageObjectPosition: "center 25%",
     },
   ],
 
@@ -117,7 +138,7 @@ window.BUSINESS = {
       items: ["Saree Draping", "Bridal Look Preparation"],
     },
     {
-      category: "Skin & Beauty Care",
+      category: "Beauty Care",
       items: ["Beauty care services — please enquire on WhatsApp for availability"],
     },
   ],

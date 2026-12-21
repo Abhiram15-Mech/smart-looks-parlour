@@ -292,23 +292,28 @@
     if (grid) {
       grid.innerHTML = services.map((s, i) => {
         const index = String(i + 1).padStart(2, '0');
-        const waUrl = buildWhatsAppUrl(defaultMessage(s.name)) || '#appointment';
+        const waUrl = buildWhatsAppUrl(`Hello Smart Looks Beauty Clinic, I would like to enquire about ${s.name}. Please share the details.`) || '#appointment';
         const waAttrs = WA_ENABLED
           ? `href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"`
           : `href="#appointment" data-scroll-to-form="true" data-service-name="${escapeHtml(s.name)}"`;
+        const imgSrc = escapeHtml(s.image || '');
+        const fallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='1125'%3E%3Crect fill='%23e8d5c8' width='900' height='1125'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23704a56' font-family='Georgia,serif' font-size='28'%3ESmart Looks%3C/text%3E%3C/svg%3E";
         return `
         <article class="service-card reveal" id="service-${escapeHtml(s.id || i)}">
           <div class="service-media">
             <img
               class="service-image"
-              src="${escapeHtml((s.image || '').replace(/\.svg$/i, '.jpg'))}"
+              src="${imgSrc}"
               alt="${escapeHtml(s.imageAlt || s.name)}"
-              loading="lazy"
+              loading="${i < 3 ? 'eager' : 'lazy'}"
+              ${i < 3 ? 'fetchpriority="high"' : ''}
               decoding="async"
               width="900"
               height="1125"
- >
+              style="${s.imageObjectPosition ? `object-position:${escapeHtml(s.imageObjectPosition)};` : ''}"
+              onerror="this.onerror=null;this.src='${fallback}';this.classList.add('img-fallback');">
             <div class="service-media-overlay" aria-hidden="true"></div>
+            ${s.imageIsStock ? '<span class="service-photo-note">Representative photo</span>' : ''}
           </div>
           <div class="service-body">
             <span class="service-index">${index}</span>
