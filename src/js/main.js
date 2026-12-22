@@ -392,159 +392,31 @@
     window.scrollTo({ top: Math.max(top, 0), behavior: reduce ? 'auto' : 'smooth' });
     history.pushState(null, '', '#appointment');
   }
-  // ---------- GALLERY & LIGHTBOX ----------
-  let galleryItems = [];
-  let currentIndex = 0;
+  // ---------- INSTAGRAM SHOWCASE (delegates to modular instagram-feed.js) ----------
+  let galleryItems = []; // kept for compatibility
 
-  function initGallery() {
-    const grid = $('#gallery-grid');
-    const filterWrap = $('#gallery-filters');
-    galleryItems = Array.isArray(BUSINESS.gallery) ? BUSINESS.gallery : [];
-    if (!grid) return;
-
-    const cats = Array.isArray(BUSINESS.galleryCategories) ? BUSINESS.galleryCategories : null;
-    const activeCats = new Set(galleryItems.map(i => i.category || 'all'));
-    if (filterWrap && cats) {
-      filterWrap.innerHTML = cats
-        .filter(c => c.id === 'all' || activeCats.has(c.id))
-        .map((c, i) => `<button class="filter-btn${i === 0 ? ' active' : ''}" type="button" data-filter="${escapeHtml(c.id)}">${escapeHtml(c.label)}</button>`)
-        .join('');
-      filterWrap.addEventListener('click', (e) => {
-        const btn = e.target.closest('.filter-btn');
-        if (!btn) return;
-        const filter = btn.dataset.filter || 'all';
-        $$('.filter-btn', filterWrap).forEach(b => b.classList.toggle('active', b === btn));
-        $$('.gallery-item', grid).forEach(item => {
-          const cat = item.dataset.category || 'all';
-          const show = filter === 'all' || cat === filter;
-          item.hidden = !show;
-          item.style.display = show ? '' : 'none';
-        });
+  function initInstagramShowcase() {
+    if (window.InstagramFeed && typeof window.InstagramFeed.init === 'function') {
+      window.InstagramFeed.init({
+        prefillService: preselectService,
+        scrollToAppointment: scrollToAppointment,
       });
+      return;
     }
-
-    grid.innerHTML = galleryItems.map((item, i) => {
-      const cat = escapeHtml(item.category || 'all');
-      const badge = item.placeholder ? '<span class="gallery-badge">Placeholder</span>' : '';
-      return `
-      <button class="gallery-item reveal" type="button" data-index="${i}" data-category="${cat}" aria-label="Open image ${i + 1}: ${escapeHtml(item.alt || 'Gallery image')}">
-        ${badge}
-        <img
-          class="gallery-image"
-          src="${escapeHtml(item.thumb || item.src)}"
-          alt="${escapeHtml(item.alt || 'Smart Looks gallery image')}"
-          loading="lazy"
-          decoding="async"
-          width="800"
-          height="1000">
-        <div class="gallery-overlay" aria-hidden="true">
-          <span class="gallery-overlay-label">View</span>
-          <span class="gallery-overlay-icon">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>
-          </span>
-        </div>
-      </button>`;
-    }).join('');
-
-    const notice = $('#gallery-notice');
-    if (notice) notice.style.display = 'none';
-
-    grid.addEventListener('click', (e) => {
-      const btn = e.target.closest('.gallery-item');
-      if (!btn) return;
-      const idx = Number(btn.dataset.index);
-      if (Number.isNaN(idx)) return;
-      // build visible index list for lightbox navigation
-      const visible = $$('.gallery-item', grid).filter(el => !el.hidden && el.style.display !== 'none');
-      const visibleIndices = visible.map(el => Number(el.dataset.index));
-      openLightbox(idx, visibleIndices.length ? visibleIndices : null);
-    });
+    // Fallback if module missing: render curated posts from config
+    const grid = $('#gallery-grid');
+    if (!grid) return;
+    const ig = (BUSINESS.instagramFeed || {});
+    const posts = (ig.posts || BUSINESS.gallery || []).map((p, i) => ({
+      id: p.id || i, src: p.image || p.src, thumb: p.image || p.thumb || p.src,
+      alt: p.caption || p.alt || 'Smart Looks', caption: p.caption || '', category: p.category || 'bridal',
+      isReel: p.type === 'reel', permalink: p.permalink || (BUSINESS.social && BUSINESS.social.instagram) || '#',
+      service: p.service || 'Bridal Makeup'
+    }));
+    grid.innerHTML = posts.map((item, i) => `<button class="gallery-item reveal" type="button" data-index="${i}" data-category="${escapeHtml(item.category)}" aria-label="Open image"><img class="gallery-image" src="${escapeHtml(item.thumb)}" alt="${escapeHtml(item.alt)}" loading="lazy" decoding="async" width="800" height="1000"><div class="gallery-overlay" aria-hidden="true"><span class="gallery-overlay-label">View</span></div></button>`).join('');
+    galleryItems = posts;
   }
 
-  function initLightbox() {
-    const lb = $('#lightbox');
-    if (!lb) return;
-    $('#lightbox-close').addEventListener('click', closeLightbox);
-    $('#lightbox-backdrop').addEventListener('click', closeLightbox);
-    $('#lightbox-prev').addEventListener('click', () => stepLightbox(-1));
-    $('#lightbox-next').addEventListener('click', () => stepLightbox(1));
-
-    document.addEventListener('keydown', (e) => {
-      if (!lb.classList.contains('open')) return;
-      if (e.key === 'Escape') closeLightbox();
-      if (e.key === 'ArrowLeft') stepLightbox(-1);
-      if (e.key === 'ArrowRight') stepLightbox(1);
-      trapFocus(e, lb);
-    });
-
-    // touch swipe
-    let touchStartX = 0;
-    let touchEndX = 0;
-    lb.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
-    lb.addEventListener('touchend', (e) => {
-      touchEndX = e.changedTouches[0].clientX;
-      const diff = touchStartX - touchEndX;
-      if (Math.abs(diff) > 45) stepLightbox(diff > 0 ? 1 : -1);
-    }, { passive: true });
-  }
-
-  let lightboxIndices = null; // null = all
-
-  function openLightbox(index, visibleIndices) {
-    lightboxIndices = Array.isArray(visibleIndices) && visibleIndices.length ? visibleIndices : null;
-    currentIndex = index;
-    renderLightbox();
-    const lb = $('#lightbox');
-    lb.classList.add('open');
-    lb.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('lb-open');
-    window.requestAnimationFrame(() => $('#lightbox-close').focus({ preventScroll: true }));
-  }
-
-  function closeLightbox() {
-    const lb = $('#lightbox');
-    if (!lb.classList.contains('open')) return;
-    lb.classList.remove('open');
-    lb.setAttribute('aria-hidden', 'true');
-    document.body.classList.remove('lb-open');
-    const origin = $(`.gallery-item[data-index="${currentIndex}"]`);
-    if (origin) origin.focus({ preventScroll: true });
-  }
-
-  function stepLightbox(dir) {
-    if (!galleryItems.length) return;
-    const list = lightboxIndices || galleryItems.map((_, i) => i);
-    const pos = list.indexOf(currentIndex);
-    const nextPos = ( (pos < 0 ? 0 : pos) + dir + list.length ) % list.length;
-    currentIndex = list[nextPos];
-    renderLightbox();
-  }
-
-  function renderLightbox() {
-    const item = galleryItems[currentIndex];
-    if (!item) return;
-    const list = lightboxIndices || galleryItems.map((_, i) => i);
-    const pos = list.indexOf(currentIndex);
-    const img = $('#lightbox-image');
-    const caption = $('#lightbox-caption');
-    const counter = $('#lightbox-counter');
-    img.onerror = null;
-    img.src = item.src;
-    img.alt = item.alt || 'Gallery image';
-    caption.textContent = item.caption || 'Smart Looks Beauty Clinic';
-    counter.textContent = `${(pos < 0 ? 0 : pos) + 1} / ${list.length}`;
-  }
-
-  function trapFocus(e, container) {
-    if (e.key !== 'Tab') return;
-    const focusable = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', container)
-      .filter(el => !el.disabled && el.offsetParent !== null);
-    if (!focusable.length) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
   // ---------- BOOKING FORM / WHATSAPP ----------
   function initBooking() {
     const form = $('#booking-form');
@@ -759,8 +631,9 @@
     hydrateConfig();
     initNav();
     initServices();
-    initGallery();
-    initLightbox();
+    initInstagramShowcase();
+    // lightbox is wired by instagram-feed.js; keep fallback only if module absent
+    if (!(window.InstagramFeed) && typeof initLightbox === 'function') initLightbox();
     initBooking();
     initSmoothAnchors();
     initReveal();
