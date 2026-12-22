@@ -313,7 +313,6 @@
               style="${s.imageObjectPosition ? `object-position:${escapeHtml(s.imageObjectPosition)};` : ''}"
               onerror="this.onerror=null;this.src='${fallback}';this.classList.add('img-fallback');">
             <div class="service-media-overlay" aria-hidden="true"></div>
-            ${s.imageIsStock ? '<span class="service-photo-note">Representative photo</span>' : ''}
           </div>
           <div class="service-body">
             <span class="service-index">${index}</span>
@@ -448,7 +447,7 @@
     }).join('');
 
     const notice = $('#gallery-notice');
-    if (notice) notice.style.display = 'flex';
+    if (notice) notice.style.display = 'none';
 
     grid.addEventListener('click', (e) => {
       const btn = e.target.closest('.gallery-item');
