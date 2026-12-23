@@ -344,7 +344,7 @@
         const slot = media ? ` data-media-slot="${escapeHtml(media.slotId || media.id || '')}"` : '';
         return `
         <article class="service-card reveal" id="service-${escapeHtml(s.id || i)}"${slot}>
-          <div class="service-media">
+          <div class="service-card-image service-media">
             <img
               class="service-image"
               src="${imgSrc}"
@@ -353,10 +353,9 @@
               decoding="async"
               width="900"
               height="1125"
-              style="${s.imageObjectPosition ? `object-position:${escapeHtml(s.imageObjectPosition)};` : ''}"
+              style="object-position:${escapeHtml(s.imageObjectPosition || 'top center')};"
               onerror="this.onerror=null;this.src='${fallback}';this.classList.add('img-fallback');">
             <div class="service-media-overlay" aria-hidden="true"></div>
-            <span class="service-chip">${escapeHtml((media && media.category === 'photoshoot') ? 'Photoshoot' : ((media && media.category) || 'Signature'))}</span>
           </div>
           <div class="service-body">
             <span class="service-accent" style="background:${accent}" aria-hidden="true"></span>
