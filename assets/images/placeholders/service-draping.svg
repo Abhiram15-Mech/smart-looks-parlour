@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1125" viewBox="0 0 900 1125">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF4EE"/><stop offset="100%" stop-color="#D7A08C"/></linearGradient></defs>
-  <rect width="900" height="1125" fill="url(#g)"/>
-  <path d="M320 340c80 40 180 40 260 0l60 360c-60 50-140 80-190 80s-130-30-190-80z" fill="#B85C5C" fill-opacity=".14" stroke="#B85C5C" stroke-opacity=".45" stroke-width="2"/>
-  <path d="M410 340c20 120 20 260 0 440M490 340c-20 120-20 260 0 440" fill="none" stroke="#D49B4B" stroke-opacity=".55" stroke-width="2"/>
-  <text x="450" y="930" text-anchor="middle" font-family="Georgia,serif" font-size="56" fill="#5A2A3A">Saree Draping</text>
-  <text x="450" y="985" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="8" fill="#7A4A5A">SMART LOOKS</text>
-</svg>

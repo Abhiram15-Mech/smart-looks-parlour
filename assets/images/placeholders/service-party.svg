@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1125" viewBox="0 0 900 1125">
-  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFF1E8"/><stop offset="100%" stop-color="#D8A07A"/></linearGradient></defs>
-  <rect width="900" height="1125" fill="url(#g)"/>
-  <circle cx="450" cy="470" r="170" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
-  <path d="M450 360l28 78h82l-66 48 25 78-69-48-69 48 25-78-66-48h82z" fill="#D49B4B" fill-opacity=".28" stroke="#B07B32" stroke-opacity=".5" stroke-width="2"/>
-  <text x="450" y="930" text-anchor="middle" font-family="Georgia,serif" font-size="52" fill="#5A2A3A">Party &amp; Occasion</text>
-  <text x="450" y="985" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="8" fill="#7A4A5A">SMART LOOKS</text>
-</svg>

@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1125" viewBox="0 0 900 1125">
-  <defs><linearGradient id="g" x1="0" y1="0" x2=".8" y2="1"><stop offset="0%" stop-color="#FBECE6"/><stop offset="100%" stop-color="#D9A3A8"/></linearGradient></defs>
-  <rect width="900" height="1125" fill="url(#g)"/>
-  <circle cx="450" cy="470" r="170" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>
-  <path d="M450 390c48 0 86 38 86 86 0 72-86 144-86 144s-86-72-86-144c0-48 38-86 86-86Z" fill="#B81D5C" fill-opacity=".16" stroke="#B81D5C" stroke-opacity=".45" stroke-width="2"/>
-  <text x="450" y="930" text-anchor="middle" font-family="Georgia,serif" font-size="56" fill="#5A2A3A">Bridal Makeup</text>
-  <text x="450" y="985" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="8" fill="#7A4A5A">SMART LOOKS</text>
-</svg>

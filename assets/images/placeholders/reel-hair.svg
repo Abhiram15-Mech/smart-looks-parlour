@@ -1,8 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">
-  <defs><linearGradient id="g" x1="0" y1="0" x2=".8" y2="1"><stop offset="0%" stop-color="#F1E2EA"/><stop offset="100%" stop-color="#8E4A72"/></linearGradient></defs>
-  <rect width="1080" height="1350" fill="url(#g)"/>
-  <circle cx="540" cy="620" r="110" fill="rgba(255,255,255,0.16)" stroke="#fff" stroke-opacity=".8" stroke-width="3"/>
-  <polygon points="515,575 585,620 515,665" fill="#fff"/>
-  <text x="540" y="1110" text-anchor="middle" font-family="Georgia,serif" font-size="56" fill="#FFF7F4">Hairstyling Reel</text>
-  <text x="540" y="1170" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="8" fill="#FBEDEA">SMART LOOKS</text>
-</svg>

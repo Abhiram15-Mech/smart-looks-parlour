@@ -80,7 +80,7 @@
 
   // ---------- MEDIA REGISTRY (zero-duplicate) ----------
   function getRegistry() {
-    return window.InstagramMediaRegistry || { items: [], getBySlot: function () { return null; }, getBySection: function () { return []; }, getWorkItems: function () { return []; }, validate: function () { return []; } };
+    return window.PortfolioMedia || window.InstagramMediaRegistry || { items: [], getBySlot: function () { return null; }, getBySection: function () { return []; }, getWorkItems: function () { return []; }, validate: function () { return []; } };
   }
 
   function applyMediaRegistry() {
@@ -88,15 +88,13 @@
     if (reg.validate) reg.validate();
 
     const heroMap = {
-      'hero-bridal': '#hero-media-bridal',
-      'hero-occasion': '#hero-media-occasion',
-      'hero-hair': '#hero-media-hair'
+      'hero-primary': '#hero-media-primary'
     };
     Object.keys(heroMap).forEach(slotId => {
       const item = reg.getBySlot ? reg.getBySlot(slotId) : null;
       const img = $(heroMap[slotId]);
       if (item && img) {
-        img.src = item.mediaUrl || item.posterUrl || img.src;
+        img.src = item.src || item.mediaUrl || item.posterUrl || img.src;
         img.alt = item.alt || img.alt;
       }
     });
@@ -140,11 +138,12 @@
     // hours
     if (Array.isArray(BUSINESS.hours && BUSINESS.hours.display)) {
       const list = $('#hours-list');
-      if (list) {
-        list.innerHTML = BUSINESS.hours.display.map(h =>
-          `<li><span class="hours-day">${escapeHtml(h.days)}</span><span class="hours-time">${escapeHtml(h.time)}</span></li>`
+      const hoursHtml = BUSINESS.hours.display.map(h =>
+          `<li><span>${escapeHtml(h.days)}</span><span>${escapeHtml(h.time)}</span></li>`
         ).join('');
-      }
+      if (list) list.innerHTML = hoursHtml;
+      const footerHours = $('#footer-hours');
+      if (footerHours) footerHours.innerHTML = hoursHtml;
     }
 
     // whatsapp links (all WA buttons)
@@ -185,6 +184,11 @@
     const onScroll = () => {
       const scrolled = window.scrollY > 20;
       header.classList.toggle('scrolled', scrolled);
+      const pct = $('#scroll-pct');
+      if (pct) {
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        pct.textContent = (max > 0 ? Math.round((window.scrollY / max) * 100) : 0) + '%';
+      }
     };
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
@@ -196,6 +200,7 @@
         header.classList.toggle('menu-open', isOpen);
         toggle.setAttribute('aria-expanded', String(isOpen));
         toggle.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
+        toggle.textContent = isOpen ? 'Close' : 'Menu';
         document.body.classList.toggle('nav-open', isOpen);
       });
 
@@ -207,6 +212,7 @@
           header.classList.remove('menu-open');
           toggle.setAttribute('aria-expanded', 'false');
           toggle.setAttribute('aria-label', 'Open menu');
+          toggle.textContent = 'Menu';
           document.body.classList.remove('nav-open');
         });
       });
@@ -331,11 +337,11 @@
           ? `href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"`
           : `href="#appointment" data-scroll-to-form="true" data-service-name="${escapeHtml(s.name)}"`;
         const media = serviceMedia[i] || null;
-        const imgSrc = escapeHtml((media && (media.mediaUrl || media.posterUrl)) || s.image || '');
+        const imgSrc = escapeHtml((media && (media.src || media.mediaUrl || media.posterUrl)) || s.image || '');
         const imgAlt = escapeHtml((media && media.alt) || s.imageAlt || s.name);
         const fallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='1125'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f8ece8'/%3E%3Cstop offset='100%25' stop-color='%23ead2ca'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='900' height='1125'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%236a3b4a' font-family='Georgia,serif' font-size='34'%3ESmart Looks%3C/text%3E%3C/svg%3E";
         const accent = accents[i % accents.length];
-        const slot = media ? ` data-media-slot="${escapeHtml(media.slotId || media.id || '')}"` : '';
+        const slot = media ? ` data-media-slot="${escapeHtml(media.slot || media.slotId || media.id || '')}"` : '';
         return `
         <article class="service-card reveal" id="service-${escapeHtml(s.id || i)}"${slot}>
           <div class="service-card-image service-media">
@@ -347,9 +353,9 @@
               decoding="async"
               width="900"
               height="1125"
-              style="object-position:${escapeHtml(s.imageObjectPosition || 'top center')};"
+              style="object-position:${escapeHtml((media && media.objectPosition) || s.imageObjectPosition || '50% 25%')};"
               onerror="this.onerror=null;this.src='${fallback}';this.classList.add('img-fallback');">
-            <div class="service-media-overlay" aria-hidden="true"></div>
+            <div class="service-media-overlay" aria-hidden="true"></div><div class="service-caption-glass"><span>${escapeHtml(s.name)}</span><span aria-hidden="true">→</span></div>
           </div>
           <div class="service-body">
             <span class="service-accent" style="background:${accent}" aria-hidden="true"></span>
@@ -361,7 +367,7 @@
             <p class="service-desc">${escapeHtml(s.description || '')}</p>
             <div class="service-actions">
               <a class="service-book-btn js-service-book" ${waAttrs} data-service="${escapeHtml(s.name)}" aria-label="Book ${escapeHtml(s.name)} on WhatsApp">
-                <span>Book on WhatsApp</span>
+                <span>Book This Service</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
@@ -680,6 +686,41 @@
     if (float) float.style.bottom = '96px';
   }
 
+
+  function initTheme() {
+    const btn = $('#theme-toggle');
+    if (!btn) return;
+    const sync = () => {
+      const night = document.documentElement.getAttribute('data-theme') === 'night';
+      btn.textContent = night ? 'Light' : 'Night';
+      btn.setAttribute('aria-pressed', String(night));
+    };
+    sync();
+    btn.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'night' ? 'light' : 'night';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('sl-theme', next); } catch (e) {}
+      sync();
+    });
+  }
+
+  function initPreloader() {
+    const pre = $('#preloader');
+    const pct = $('#preloader-pct');
+    if (!pre) return;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let seen = false;
+    try { seen = Boolean(sessionStorage.getItem('sl-seen')); sessionStorage.setItem('sl-seen','1'); } catch(e) {}
+    if (reduce || seen) { pre.classList.add('done'); setTimeout(() => pre.remove(), 600); return; }
+    let n = 0;
+    const timer = setInterval(() => {
+      n = Math.min(100, n + Math.ceil(Math.random() * 18));
+      if (pct) pct.textContent = n + '%';
+      if (n >= 100) { clearInterval(timer); pre.classList.add('done'); setTimeout(() => pre.remove(), 650); }
+    }, 70);
+    pre.addEventListener('click', () => { clearInterval(timer); pre.classList.add('done'); setTimeout(() => pre.remove(), 650); });
+  }
+
   // ---------- INIT ----------
   function init() {
     hydrateConfig();
@@ -692,6 +733,8 @@
     initBooking();
     initSmoothAnchors();
     initReveal();
+    initTheme();
+    initPreloader();
     initFooterYear();
     initServiceCardPrefillOnHash();
     initConfigWarning();

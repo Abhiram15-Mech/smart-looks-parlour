@@ -1,72 +1,67 @@
-/* Smart Looks Beauty Clinic - Design Tokens
-   Editorial spacing (Enrich Beauty), high-contrast CTA clarity (Naturals),
-   rounded card framing (Dribbble Beauty Center UI). */
 :root {
-  /* Surfaces */
-  --surface-white: #FFFFFF;
-  --surface-blush: #FDF6F8;
-  --surface-ivory: #FFF9F6;
-  --surface-plum: #2A1220;
-  --hero-gradient:
-    radial-gradient(ellipse 700px 520px at 8% 18%, rgba(255, 214, 206, 0.95) 0%, rgba(255, 214, 206, 0) 70%),
-    radial-gradient(ellipse 520px 420px at 78% 20%, rgba(244, 196, 164, 0.55) 0%, rgba(244, 196, 164, 0) 72%),
-    radial-gradient(ellipse 600px 500px at 72% 78%, rgba(210, 120, 140, 0.28) 0%, rgba(210, 120, 140, 0) 70%),
-    radial-gradient(ellipse 420px 340px at 25% 80%, rgba(232, 189, 140, 0.35) 0%, rgba(232, 189, 140, 0) 72%),
-    linear-gradient(135deg, #FFF8F5 0%, #FBEDEA 28%, #F9E6DC 52%, #F6E3D8 75%, #FBF2EC 100%);
-
-  /* Brand accents */
-  --berry: #B81D5C;
-  --berry-deep: #8E1447;
-  --plum-ink: #2A1220;
-  --gold-warm: #D49B4B;
-  --rose-soft: #E8A598;
-  --monogram-gradient: linear-gradient(135deg, #D49B4B 0%, #E8A598 24%, #E2467D 52%, #B81D5C 78%, #6A1B4D 100%);
-  --hero-title-gradient: linear-gradient(120deg, #D49B4B 0%, #E2467D 38%, #B81D5C 68%, #8E1447 100%);
-  --cta-gradient: linear-gradient(135deg, #D44B78 0%, #B81D5C 52%, #8E1447 100%);
-
-  /* Typography */
-  --font-display: 'Cormorant Garamond', 'Georgia', 'Times New Roman', serif;
-  --font-ui: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-
-  /* Editorial spacing scale */
-  --space-section: clamp(88px, 10vw, 132px);
-  --space-section-sm: clamp(64px, 7vw, 96px);
-  --space-gutter: clamp(20px, 3vw, 40px);
-  --content-max: 1220px;
-
-  /* Rounded card framing */
-  --radius-sm: 12px;
-  --radius-md: 18px;
-  --radius-lg: 24px;
-  --radius-xl: 28px;
+  --bg: #f9f0f5;
+  --bg-secondary: #f3e6f0;
+  --surface: #fffdfc;
+  --surface-soft: #fdf5f7;
+  --ink: #3a1d43;
+  --ink-muted: #6b526f;
+  --pill: #cbb6ea;
+  --pill-ink: #2d1735;
+  --rose: #e58fb6;
+  --rose-deep: #b84d7e;
+  --gold: #d49b4b;
+  --hairline: #e8d7e4;
+  --glass: rgba(255, 253, 252, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --shadow-soft: 0 18px 48px rgba(58, 29, 67, 0.08);
+  --shadow-lift: 0 28px 64px rgba(58, 29, 67, 0.14);
+  --monogram-gradient: linear-gradient(135deg, #f4c98e 0%, #e58fb6 28%, #b84d7e 55%, #7b2f77 78%, #3a1d43 100%);
+  --hero-glow: radial-gradient(ellipse 680px 520px at 12% 24%, rgba(229, 143, 182, 0.35), transparent 70%),
+    radial-gradient(ellipse 620px 520px at 84% 72%, rgba(203, 182, 234, 0.48), transparent 70%),
+    linear-gradient(135deg, #fffdfc 0%, #fdf5f7 38%, #f9f0f5 68%, #f3e6f0 100%);
+  --font-ui: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+  --font-accent: 'Instrument Serif', Georgia, serif;
+  --radius-sm: 14px;
+  --radius-md: 22px;
+  --radius-lg: 30px;
+  --radius-xl: 38px;
   --radius-pill: 999px;
-
-  /* Elevation */
-  --shadow-card: 0 18px 48px rgba(42, 18, 32, 0.07);
-  --shadow-card-hover: 0 26px 60px rgba(42, 18, 32, 0.12);
-  --shadow-cta: 0 14px 32px rgba(184, 29, 92, 0.28);
-  --shadow-cta-hover: 0 18px 40px rgba(184, 29, 92, 0.36);
-
-  /* Legacy token aliases (mapped to the new palette for consistent cascade) */
-  --ivory: var(--surface-white);
-  --cream: var(--surface-blush);
-  --cream-dark: #F2DCE3;
-  --gold: var(--gold-warm);
-  --gold-dark: #B07B32;
-  --burgundy: var(--plum-ink);
-  --burgundy-deep: #1A0A12;
-  --brown: var(--plum-ink);
-  --charcoal: var(--plum-ink);
-  --blush: var(--rose-soft);
-  --rose-beige: #F4DFE5;
-  --white: var(--surface-white);
-  --line: rgba(42, 18, 32, 0.12);
-  --line-light: rgba(255, 255, 255, 0.25);
-  --serif: var(--font-display);
-  --sans: var(--font-ui);
-  --max-w: var(--content-max);
-  --pad-x: 28px;
+  --space-section: clamp(88px, 10vw, 148px);
+  --space-gutter: clamp(20px, 3.4vw, 48px);
+  --content-max: 1320px;
   --header-h: 84px;
-  --transition: 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
-  --transition-slow: 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition: 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='night'] {
+  --bg: #0b090d;
+  --bg-secondary: #17121c;
+  --surface: #141018;
+  --surface-soft: #1b1520;
+  --ink: #f6e9f4;
+  --ink-muted: #bfaec4;
+  --pill: #272030;
+  --pill-ink: #f6e9f4;
+  --rose: #e58fb6;
+  --rose-deep: #f0a8ca;
+  --gold: #e2b46d;
+  --hairline: #33293c;
+  --glass: rgba(27, 21, 32, 0.78);
+  --glass-border: rgba(246, 233, 244, 0.14);
+  --shadow-soft: 0 18px 48px rgba(0, 0, 0, 0.42);
+  --shadow-lift: 0 28px 64px rgba(0, 0, 0, 0.55);
+  --hero-glow: radial-gradient(ellipse 680px 520px at 12% 24%, rgba(184, 77, 126, 0.26), transparent 70%),
+    radial-gradient(ellipse 620px 520px at 84% 72%, rgba(123, 47, 119, 0.32), transparent 70%),
+    linear-gradient(135deg, #0b090d 0%, #141018 52%, #1b1520 100%);
+}
+
+:root {
+  --ivory: var(--surface);
+  --cream: var(--surface-soft);
+  --burgundy: var(--ink);
+  --gold-warm: var(--gold);
+  --berry: var(--rose-deep);
+  --plum-ink: var(--ink);
+  --max-w: var(--content-max);
+  --pad-x: var(--space-gutter);
 }
