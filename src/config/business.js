@@ -75,10 +75,10 @@ window.BUSINESS = {
     posts: [
       { id: "DYcJ8NkPP2c", type: "reel", category: "bridal", service: "Bridal Makeup", image: "./assets/images/instagram/ig-1.jpg", permalink: "https://www.instagram.com/reel/DYcJ8NkPP2c/", caption: "Bridal glow with soft glam makeup and a flawless finish.", timestamp: "2026-02-10" },
       { id: "DQtzubpj8VY", type: "reel", category: "party", service: "Party & Occasion Makeup", image: "./assets/images/instagram/ig-2.jpg", permalink: "https://www.instagram.com/reel/DQtzubpj8VY/", caption: "Elegant occasion makeup for a beautiful celebration look.", timestamp: "2025-11-06" },
-      { id: "DRMSiZWjygz", type: "reel", category: "hairstyling", service: "Hairstyling", image: "./assets/images/instagram/ig-3.jpg", permalink: "https://www.instagram.com/reel/DRMSiZWjygz/", caption: "A graceful hairstyle and makeup finish for a special day.", timestamp: "2025-11-18" },
+      { id: "DRMSiZWjygz", type: "reel", category: "hairstyling", service: "Hairstyling", image: "./assets/images/instagram/ref-DRMSiZWjygz.jpg", permalink: "https://www.instagram.com/reel/DRMSiZWjygz/", caption: "A graceful hairstyle and makeup finish for a special day.", timestamp: "2025-11-18" },
       { id: "DYcJ8NkPP2c-b", type: "image", category: "bridal", service: "Bridal Makeup", image: "./assets/images/instagram/ig-1.jpg", permalink: "https://www.instagram.com/vanitha.kiran/", caption: "Signature bridal makeup — radiant, timeless, and camera-ready.", timestamp: "2026-01-20" },
       { id: "DQtzubpj8VY-b", type: "image", category: "party", service: "Party & Occasion Makeup", image: "./assets/images/instagram/ig-2.jpg", permalink: "https://www.instagram.com/vanitha.kiran/", caption: "Soft glam party look with a natural, glowing finish.", timestamp: "2025-12-12" },
-      { id: "DRMSiZWjygz-b", type: "image", category: "hairstyling", service: "Hairstyling", image: "./assets/images/instagram/ig-3.jpg", permalink: "https://www.instagram.com/vanitha.kiran/", caption: "Beautiful hairstyling crafted to complete your look.", timestamp: "2026-02-28" }
+      { id: "DRMSiZWjygz-b", type: "image", category: "hairstyling", service: "Hairstyling", image: "./assets/images/instagram/ref-DRMSiZWjygz.jpg", permalink: "https://www.instagram.com/vanitha.kiran/", caption: "Beautiful hairstyling crafted to complete your look.", timestamp: "2026-02-28" }
     ],
   },
   // Services shown are based on verified public business information. No prices invented.
@@ -103,7 +103,7 @@ window.BUSINESS = {
       id: "hairstyling",
       name: "Hairstyling",
       description: "Beautiful hairstyles tailored to your look and occasion.",
-      image: "./assets/images/instagram/ig-3.jpg",
+      image: "./assets/images/instagram/ref-DRMSiZWjygz.jpg",
       imageAlt: "Hairstyling and makeup by Smart Looks Beauty Clinic",
       imageObjectPosition: "center 18%",
     },
@@ -138,7 +138,7 @@ window.BUSINESS = {
   ],
   gallery: [
     { src: "./assets/images/instagram/ig-1.jpg", thumb: "./assets/images/instagram/ig-1.jpg", alt: "Bridal makeup by Smart Looks Beauty Clinic", caption: "Bridal makeup", category: "bridal" },
-    { src: "./assets/images/instagram/ig-3.jpg", thumb: "./assets/images/instagram/ig-3.jpg", alt: "Makeup and hairstyling by Smart Looks Beauty Clinic", caption: "Makeup & hairstyling", category: "hairstyling" },
+    { src: "./assets/images/instagram/ref-DRMSiZWjygz.jpg", thumb: "./assets/images/instagram/ref-DRMSiZWjygz.jpg", alt: "Makeup and hairstyling by Smart Looks Beauty Clinic", caption: "Makeup & hairstyling", category: "hairstyling" },
     { src: "./assets/images/instagram/ig-2.jpg", thumb: "./assets/images/instagram/ig-2.jpg", alt: "Occasion makeup by Smart Looks Beauty Clinic", caption: "Occasion makeup", category: "bridal" },
   ],
   seo: {

@@ -25,6 +25,11 @@
       mediaUrl: './assets/images/placeholders/exp-bridal-glow.svg', posterUrl: '', instagramUrl: '',
       alt: 'Smart Looks bridal beauty experience in Vizianagaram', caption: 'The Smart Looks experience', service: 'Bridal Makeup' },
 
+    // --- BRIDAL EXPERIENCE / TESTIMONIAL (1 unique slot) ---
+    { id: 'bridal-experience-photo', slotId: 'bridal-experience-photo', assignedSlot: 'testimonial-photo-1', section: 'testimonials', type: 'image', category: 'bridal',
+      mediaUrl: './assets/images/bridal-experience.jpg', posterUrl: '', instagramUrl: '',
+      alt: 'Beautiful bride after makeup at Smart Looks Beauty Clinic, Vizianagaram', caption: 'Client bridal experience', service: 'Bridal Makeup' },
+
     // --- SERVICES 01-05 (5 unique slots) ---
     { id: 'service-bridal', slotId: 'service-bridal', assignedSlot: 'service-01', section: 'services', type: 'image', category: 'bridal',
       mediaUrl: './assets/images/bridal-makeup.jpg', posterUrl: '', instagramUrl: '',
