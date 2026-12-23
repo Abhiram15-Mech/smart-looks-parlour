@@ -27,7 +27,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./src/css/styles.css?v=20261222a">
+  <link rel="stylesheet" href="./src/styles/tokens.css?v=20261223a">
+  <link rel="stylesheet" href="./src/css/styles.css?v=20261223a">
 
   <script type="application/ld+json">
   {
@@ -69,6 +70,7 @@
     <nav class="nav" aria-label="Primary navigation">
       <a class="brand" href="#home" aria-label="Smart Looks home">
         <span class="brand-mark" aria-hidden="true"><span class="brand-mark-text">SL</span></span>
+        <span class="brand-divider" aria-hidden="true">|</span>
         <span class="brand-name">SMART LOOKS</span>
       </a>
 
@@ -86,7 +88,7 @@
         </ul>
         <div class="nav-actions">
           <a class="nav-ig-link js-instagram-link" href="https://www.instagram.com/vanitha.kiran/" target="_blank" rel="noopener noreferrer" aria-label="Visit Smart Looks on Instagram" title="Instagram">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><defs><linearGradient id="navIgG" x1="0%" y1="100%" x2="100%" y2="0%"><stop offset="0%" stop-color="#F58529"/><stop offset="35%" stop-color="#DD2A7B"/><stop offset="70%" stop-color="#8134AF"/><stop offset="100%" stop-color="#515BD4"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#navIgG)" stroke-width="1.7"/><circle cx="12" cy="12" r="4.2" stroke="url(#navIgG)" stroke-width="1.7"/><circle cx="17.3" cy="6.7" r="1.1" fill="url(#navIgG)"/></svg>
           </a>
           <a class="btn btn-primary nav-cta js-whatsapp" id="nav-book-btn" href="https://wa.me/918328152044?text=Hello%20Smart%20Looks%20Beauty%20Clinic!%0A%0AI%20would%20like%20to%20request%20an%20appointment.%0A%0AName%3A%20%5BYour%20Name%5D%0AService%3A%20%5BService%5D%0APreferred%20Date%3A%20%5BPreferred%20Date%5D%0APreferred%20Time%3A%20%5BPreferred%20Time%5D%0AAdditional%20Details%3A%20%0A%0APlease%20confirm%20availability.%0A%0AThank%20you!" data-service="" target="_blank" rel="noopener noreferrer">
             <span>Book Appointment</span>
@@ -146,18 +148,25 @@
         </div>
 
         <div class="hero-visual reveal">
-          <div class="hero-collage">
+          <div class="hero-collage" id="hero-collage" aria-label="Signature looks">
             <div class="hero-collage-glow" aria-hidden="true"></div>
-            <figure class="collage-card collage-card-main">
-              <img src="./assets/images/instagram/ig-1.jpg" alt="Bridal makeup transformation by Smart Looks Beauty Clinic" class="collage-img" fetchpriority="high" decoding="async" width="640" height="1138">
-              <figcaption class="collage-tag">Bridal Makeup</figcaption>
+            <figure class="collage-card collage-card-main" data-media-slot="hero-bridal">
+              <div class="collage-media">
+                <img src="./assets/images/instagram/ig-1.jpg" alt="Bridal makeup transformation by Smart Looks Beauty Clinic" class="collage-img" id="hero-media-bridal" fetchpriority="high" decoding="async" width="640" height="1138">
+              </div>
+              <figcaption class="collage-tag"><span class="collage-tag-dot" aria-hidden="true"></span>Bridal</figcaption>
             </figure>
-            <figure class="collage-card collage-card-side collage-card-top">
-              <img src="./assets/images/instagram/ig-2.jpg" alt="Occasion makeup by Smart Looks Beauty Clinic" class="collage-img" loading="eager" decoding="async" width="640" height="800">
+            <figure class="collage-card collage-card-side collage-card-top" data-media-slot="hero-occasion">
+              <div class="collage-media">
+                <img src="./assets/images/instagram/ig-2.jpg" alt="Occasion makeup by Smart Looks Beauty Clinic" class="collage-img" id="hero-media-occasion" loading="eager" decoding="async" width="640" height="800">
+              </div>
+              <figcaption class="collage-tag collage-tag-soft"><span class="collage-tag-dot" aria-hidden="true"></span>Occasion</figcaption>
             </figure>
-            <figure class="collage-card collage-card-side collage-card-bottom">
-              <img src="./assets/images/instagram/ig-3.jpg" alt="Hairstyling and beauty look by Smart Looks Beauty Clinic" class="collage-img" loading="eager" decoding="async" width="1080" height="1350">
-              <figcaption class="collage-tag collage-tag-soft">Real Client Glow</figcaption>
+            <figure class="collage-card collage-card-side collage-card-bottom" data-media-slot="hero-hair">
+              <div class="collage-media">
+                <img src="./assets/images/placeholders/hero-hair.svg" alt="Hairstyling look by Smart Looks Beauty Clinic" class="collage-img" id="hero-media-hair" loading="eager" decoding="async" width="1080" height="1350">
+              </div>
+              <figcaption class="collage-tag collage-tag-soft"><span class="collage-tag-dot" aria-hidden="true"></span>Hair Styling</figcaption>
             </figure>
           </div>
         </div>
@@ -186,15 +195,16 @@
     <section class="section section-about" id="about" aria-labelledby="about-heading">
       <div class="container about-grid">
         <div class="about-media reveal">
-          <div class="about-media-frame">
+          <div class="about-media-frame" data-media-slot="experience-highlight">
             <img
-              src="./assets/images/instagram/ig-3.jpg"
-              alt="Makeup transformation by Smart Looks Beauty Clinic"
+              src="./assets/images/placeholders/exp-bridal-glow.svg"
+              alt="Smart Looks bridal beauty experience in Vizianagaram"
               loading="lazy"
               decoding="async"
               width="1080"
               height="1350"
-              class="about-image">
+              class="about-image"
+              id="experience-media">
           </div>
           <div class="about-accent" aria-hidden="true">
             <span class="about-accent-number">SL</span>
@@ -242,18 +252,18 @@
             <h2 class="section-title" id="services-heading">Made for<br><span class="italic">every occasion.</span></h2>
           </div>
           <p class="section-lead">
-            Bridal makeup, hairstyling, and beauty care — pick a service and book on WhatsApp.
+            Editorial bridal beauty, styled for real occasions. Pick a service and book on WhatsApp.
           </p>
         </div>
 
         <div class="services-grid" id="services-grid" aria-label="Services list">
-          <!-- Service cards rendered by JS from src/config/business.js -->
+          <!-- Service cards rendered by JS from central media registry -->
         </div>
 
         <div class="service-menu reveal" id="service-menu" aria-label="More services">
           <div class="service-menu-head">
             <p class="service-menu-kicker">Also available</p>
-            <p class="service-menu-sub">Tap a look to enquire on WhatsApp — pricing shared personally.</p>
+            <p class="service-menu-sub">Tap to enquire on WhatsApp — no duplicate gallery images, just quick booking.</p>
           </div>
           <div class="service-tag-strip" id="service-menu-grid" aria-label="Service highlights"><!-- Rendered by JS --></div>
         </div>
@@ -312,10 +322,10 @@
               </div>
               <p class="insta-profile-name" id="insta-profile-name">Smart Looks Beauty Clinic</p>
               <p class="insta-profile-bio" id="insta-profile-bio">Bridal makeup &amp; hairstyling • Vizianagaram</p>
-              <div class="insta-stats" aria-label="Instagram profile stats">
-                <span class="insta-stat"><strong id="insta-posts-count">150+</strong> posts</span>
-                <span class="insta-stat"><strong id="insta-followers-count">1.2K+</strong> followers</span>
-                <span class="insta-stat insta-stat-live"><span class="insta-live-dot" aria-hidden="true"></span><span id="insta-feed-status">Live portfolio</span></span>
+              <div class="insta-stats" aria-label="Instagram highlights">
+                <span class="insta-stat"><strong>Bridal</strong> looks</span>
+                <span class="insta-stat"><strong>Real</strong> transformations</span>
+                <span class="insta-stat insta-stat-live"><span class="insta-live-dot" aria-hidden="true"></span><span id="insta-feed-status">Portfolio highlights</span></span>
               </div>
             </div>
           </div>
@@ -324,7 +334,7 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.5"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.5"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>
               <span>Follow on Instagram</span>
             </a>
-            <p class="insta-profile-note">Tap a look to view it &amp; book on WhatsApp.</p>
+            <p class="insta-profile-note">Every post below is unique — tap to view or book the look.</p>
           </div>
         </div>
 
@@ -346,17 +356,19 @@
       <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
       <div class="lightbox-chrome">
         <div class="lightbox-topbar">
-          <span class="lightbox-counter" id="lightbox-counter">1 / 6</span>
-          <button class="lightbox-close" id="lightbox-close" aria-label="Close image viewer">
+          <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
+          <button class="lightbox-close" id="lightbox-close" aria-label="Close viewer">
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
           </button>
         </div>
         <div class="lightbox-stage">
-          <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous image">
+          <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m6-5-5 5 5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
           <figure class="lightbox-figure">
-            <img class="lightbox-image" id="lightbox-image" src="" alt="" width="1200" height="900">
+            <div class="lightbox-media-wrap" id="lightbox-media-wrap">
+              <img class="lightbox-image" id="lightbox-image" src="" alt="" width="1200" height="900">
+            </div>
             <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
             <div class="lightbox-actions">
               <a class="btn btn-primary lightbox-action-btn" id="lightbox-book-btn" href="#" target="_blank" rel="noopener noreferrer">
@@ -364,11 +376,11 @@
               </a>
               <a class="btn btn-secondary lightbox-action-btn lightbox-action-ig" id="lightbox-ig-btn" href="https://www.instagram.com/vanitha.kiran/" target="_blank" rel="noopener noreferrer">
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg>
-                <span>View on Instagram</span>
+                <span id="lightbox-ig-label">View on Instagram</span>
               </a>
             </div>
           </figure>
-          <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next image">
+          <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
@@ -582,6 +594,7 @@
       <div class="footer-brand">
         <div class="footer-brand-mark">
           <span class="brand-mark" aria-hidden="true"><span class="brand-mark-text">SL</span></span>
+          <span class="brand-divider brand-divider-light" aria-hidden="true">|</span>
           <span class="footer-brand-name">SMART LOOKS</span>
         </div>
         <p class="footer-tagline">Bridal makeup, hairstyling &amp; beauty care.</p>
@@ -643,8 +656,9 @@
     </div>
   </noscript>
 
-  <script src="./src/config/business.js?v=20261222a"></script>
-  <script src="./src/js/instagram-feed.js?v=20261222a"></script>
-  <script src="./src/js/main.js?v=20261222a"></script>
+  <script src="./src/config/business.js?v=20261223a"></script>
+  <script src="./src/data/instagramMedia.js?v=20261223a"></script>
+  <script src="./src/js/instagram-feed.js?v=20261223a"></script>
+  <script src="./src/js/main.js?v=20261223a"></script>
 </body>
 </html>

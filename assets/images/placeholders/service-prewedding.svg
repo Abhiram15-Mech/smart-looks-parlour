@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1125" viewBox="0 0 900 1125">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FCEFEB"/><stop offset="100%" stop-color="#CFA1A8"/></linearGradient></defs>
+  <rect width="900" height="1125" fill="url(#g)"/>
+  <rect x="300" y="360" width="300" height="220" rx="18" fill="none" stroke="#7A3A5A" stroke-opacity=".4" stroke-width="2"/>
+  <circle cx="450" cy="470" r="72" fill="none" stroke="#B81D5C" stroke-opacity=".4" stroke-width="2"/>
+  <path d="M390 360l30-40h60l30 40" fill="none" stroke="#7A3A5A" stroke-opacity=".4" stroke-width="2"/>
+  <text x="450" y="930" text-anchor="middle" font-family="Georgia,serif" font-size="50" fill="#5A2A3A">Pre-Wedding Shoot</text>
+  <text x="450" y="985" text-anchor="middle" font-family="Arial,sans-serif" font-size="24" letter-spacing="8" fill="#7A4A5A">SMART LOOKS</text>
+</svg>

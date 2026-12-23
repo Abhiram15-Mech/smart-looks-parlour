@@ -78,6 +78,37 @@
     $$('.form-input').forEach(i => i.classList.remove('has-error'));
   }
 
+  // ---------- MEDIA REGISTRY (zero-duplicate) ----------
+  function getRegistry() {
+    return window.InstagramMediaRegistry || { items: [], getBySlot: function () { return null; }, getBySection: function () { return []; }, getWorkItems: function () { return []; }, validate: function () { return []; } };
+  }
+
+  function applyMediaRegistry() {
+    const reg = getRegistry();
+    if (reg.validate) reg.validate();
+
+    const heroMap = {
+      'hero-bridal': '#hero-media-bridal',
+      'hero-occasion': '#hero-media-occasion',
+      'hero-hair': '#hero-media-hair'
+    };
+    Object.keys(heroMap).forEach(slotId => {
+      const item = reg.getBySlot ? reg.getBySlot(slotId) : null;
+      const img = $(heroMap[slotId]);
+      if (item && img) {
+        img.src = item.mediaUrl || item.posterUrl || img.src;
+        img.alt = item.alt || img.alt;
+      }
+    });
+
+    const exp = reg.getBySlot ? reg.getBySlot('experience-highlight') : null;
+    const expImg = $('#experience-media');
+    if (exp && expImg) {
+      expImg.src = exp.mediaUrl || exp.posterUrl || expImg.src;
+      expImg.alt = exp.alt || expImg.alt;
+    }
+  }
+
   // ---------- HYDRATE FROM CONFIG ----------
   function hydrateConfig() {
     // phone
@@ -133,7 +164,7 @@
     $$('.js-instagram-link').forEach(el => { el.setAttribute('href', ig); el.setAttribute('target','_blank'); el.setAttribute('rel','noopener noreferrer'); });
 
     // footer whatsapp
-    const footerWa = $('#footer-whatsapp');
+    const footerWa = $('#footer-whatsapp') || $('#footer-book-btn');
     if (footerWa) setWhatsAppLink(footerWa, '');
     const floatWa = $('#whatsapp-float');
     if (floatWa) setWhatsAppLink(floatWa, '');
@@ -288,14 +319,16 @@
     const grid = $('#services-grid');
     const select = $('#service-select');
     const services = Array.isArray(BUSINESS.services) ? BUSINESS.services : [];
+    const reg = getRegistry();
+    const serviceMedia = (reg.getBySection ? reg.getBySection('services') : []).slice();
 
     if (grid) {
       const accents = [
+        'linear-gradient(90deg,#D49B4B,#E07A8A,#B81D5C)',
         'linear-gradient(90deg,#F0A6A0,#D45C8A,#8A3A7A)',
-        'linear-gradient(90deg,#F2C38A,#E08A7A,#C45C8A)',
-        'linear-gradient(90deg,#D9A6D0,#C45C8A,#7A3A8A)',
+        'linear-gradient(90deg,#E8C38A,#D48A9A,#8A3A7A)',
         'linear-gradient(90deg,#F0B8A0,#E07A8A,#B44A7A)',
-        'linear-gradient(90deg,#F2CFA0,#E8A598,#C45C8A)'
+        'linear-gradient(90deg,#E2B8D0,#C45C8A,#7A3A8A)'
       ];
       grid.innerHTML = services.map((s, i) => {
         const index = String(i + 1).padStart(2, '0');
@@ -303,16 +336,19 @@
         const waAttrs = WA_ENABLED
           ? `href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"`
           : `href="#appointment" data-scroll-to-form="true" data-service-name="${escapeHtml(s.name)}"`;
-        const imgSrc = escapeHtml(s.image || '');
-        const fallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='1125'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f6ddd6'/%3E%3Cstop offset='100%25' stop-color='%23e8cfc8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='900' height='1125'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%23704a56' font-family='Georgia,serif' font-size='30'%3ESmart Looks%3C/text%3E%3C/svg%3E";
+        const media = serviceMedia[i] || null;
+        const imgSrc = escapeHtml((media && (media.mediaUrl || media.posterUrl)) || s.image || '');
+        const imgAlt = escapeHtml((media && media.alt) || s.imageAlt || s.name);
+        const fallback = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='900' height='1125'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23f8ece8'/%3E%3Cstop offset='100%25' stop-color='%23ead2ca'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='900' height='1125'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' fill='%236a3b4a' font-family='Georgia,serif' font-size='34'%3ESmart Looks%3C/text%3E%3C/svg%3E";
         const accent = accents[i % accents.length];
+        const slot = media ? ` data-media-slot="${escapeHtml(media.slotId || media.id || '')}"` : '';
         return `
-        <article class="service-card reveal" id="service-${escapeHtml(s.id || i)}">
+        <article class="service-card reveal" id="service-${escapeHtml(s.id || i)}"${slot}>
           <div class="service-media">
             <img
               class="service-image"
               src="${imgSrc}"
-              alt="${escapeHtml(s.imageAlt || s.name)}"
+              alt="${imgAlt}"
               loading="lazy"
               decoding="async"
               width="900"
@@ -320,7 +356,7 @@
               style="${s.imageObjectPosition ? `object-position:${escapeHtml(s.imageObjectPosition)};` : ''}"
               onerror="this.onerror=null;this.src='${fallback}';this.classList.add('img-fallback');">
             <div class="service-media-overlay" aria-hidden="true"></div>
-            <span class="service-chip">Instagram look</span>
+            <span class="service-chip">${escapeHtml((media && media.category === 'photoshoot') ? 'Photoshoot' : ((media && media.category) || 'Signature'))}</span>
           </div>
           <div class="service-body">
             <span class="service-accent" style="background:${accent}" aria-hidden="true"></span>
@@ -332,7 +368,7 @@
             <p class="service-desc">${escapeHtml(s.description || '')}</p>
             <div class="service-actions">
               <a class="service-book-btn js-service-book" ${waAttrs} data-service="${escapeHtml(s.name)}" aria-label="Book ${escapeHtml(s.name)} on WhatsApp">
-                <span>Book This Service</span>
+                <span>Book on WhatsApp</span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-5 5 5-5 5" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
@@ -357,7 +393,7 @@
       });
     }
 
-    // Render compact service tag strip (replaces bulky duplicate menu)
+    // Render compact service tag strip (replaces bulky duplicate menu) - NO images, WA prefill only
     const menuGrid = $('#service-menu-grid');
     const menu = Array.isArray(BUSINESS.serviceMenu) ? BUSINESS.serviceMenu : [];
     if (menuGrid && menu.length) {
@@ -368,7 +404,7 @@
       menuGrid.innerHTML = items.map(({item, cat}) => {
         const waUrl = buildWhatsAppUrl(`Hello Smart Looks Beauty Clinic, I would like to enquire about ${item}. Please share details and availability.`) || '#appointment';
         const attrs = WA_ENABLED ? `href="${escapeHtml(waUrl)}" target="_blank" rel="noopener noreferrer"` : `href="#appointment" data-scroll-to-form="true" data-service-name="${escapeHtml(item)}"`;
-        return `<a class="service-tag-pill js-service-book" ${attrs} data-service="${escapeHtml(item)}"><span class="service-tag-pill-dot" aria-hidden="true"></span><span class="service-tag-pill-text">${escapeHtml(item)}</span><span class="service-tag-pill-cat">${escapeHtml(cat)}</span></a>`;
+        return `<a class="service-tag-pill js-service-book" ${attrs} data-service="${escapeHtml(item)}" aria-label="Enquire about ${escapeHtml(item)} on WhatsApp"><span class="service-tag-pill-dot" aria-hidden="true"></span><span class="service-tag-pill-text">${escapeHtml(item)}</span><span class="service-tag-pill-cat">${escapeHtml(cat)}</span></a>`;
       }).join('');
     }
 
@@ -654,6 +690,7 @@
   // ---------- INIT ----------
   function init() {
     hydrateConfig();
+    applyMediaRegistry();
     initNav();
     initServices();
     initInstagramShowcase();

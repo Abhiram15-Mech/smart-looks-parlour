@@ -1,17 +1,17 @@
 /**
- * Smart Looks - modular Instagram feed/showcase.
- * Supports: Behold.so JSON feed, Instagram Graph API, custom JSON endpoint, or local curated fallback.
- * Configure via window.BUSINESS.instagramFeed in src/config/business.js.
+ * Smart Looks - Instagram showcase (registry-driven).
+ * Zero-duplicate policy: renders unique items from window.InstagramMediaRegistry.
+ * Supports image posts and reel/video previews (local video mediaUrl) with Instagram deep links.
  */
 (function () {
   'use strict';
 
-  const CATEGORIES = [
+  var CATEGORIES = [
     { id: 'all', label: 'All' },
     { id: 'bridal', label: 'Bridal' },
     { id: 'party', label: 'Party Makeup' },
     { id: 'hairstyling', label: 'Hairstyling' },
-    { id: 'reel', label: 'Reels' },
+    { id: 'reel', label: 'Reels' }
   ];
 
   function $(s, ctx) { return (ctx || document).querySelector(s); }
@@ -21,209 +21,209 @@
   }
 
   function getConfig() {
-    const B = window.BUSINESS || {};
-    const ig = B.instagramFeed || {};
-    const social = B.social || {};
-    const handle = (ig.handle || (social.instagramHandle || '@vanitha.kiran')).replace(/^@/, '');
+    var B = window.BUSINESS || {};
+    var social = B.social || {};
+    var handle = ((social.instagramHandle || '@vanitha.kiran')).replace(/^@/, '');
     return {
-      handle,
-      profileName: ig.profileName || B.name || 'Smart Looks Beauty Clinic',
-      bio: ig.bio || 'Bridal makeup & hairstyling • Vizianagaram',
-      profileImage: ig.profileImage || './assets/images/instagram/ig-1.jpg',
-      followers: ig.followers || '—',
-      postsCount: ig.postsCount || '—',
-      provider: String(ig.provider || 'local').toLowerCase(),
-      url: ig.url || '',
-      accessToken: ig.accessToken || '',
-      userId: ig.userId || '',
-      limit: Number(ig.limit || 9),
-      posts: Array.isArray(ig.posts) ? ig.posts : [],
-      profileUrl: social.instagram || `https://www.instagram.com/${handle}/`,
+      handle: handle,
+      profileName: B.name || 'Smart Looks Beauty Clinic',
+      bio: 'Bridal makeup & hairstyling • Vizianagaram',
+      profileImage: './assets/images/instagram/ig-1.jpg',
+      profileUrl: social.instagram || 'https://www.instagram.com/' + handle + '/',
       whatsappNumber: (B.whatsappNumber || '').replace(/\D/g, ''),
-      whatsappEnabled: Boolean(B.whatsappEnabled && (B.whatsappNumber || '').replace(/\D/g, '')),
+      whatsappEnabled: Boolean(B.whatsappEnabled && (B.whatsappNumber || '').replace(/\D/g, ''))
     };
   }
 
-  function detectCategory(caption, explicit, isReel) {
-    if (explicit) return String(explicit).toLowerCase();
-    const c = String(caption || '').toLowerCase();
-    if (/\b(bridal|bride|wedding|muhurtham|pelli|engagement\s*bride)\b/.test(c)) return 'bridal';
-    if (/\b(party|reception|sangeet|haldi|occasion|engagement|function|cocktail|guest)\b/.test(c)) return 'party';
-    if (/\b(hair|hairstyle|hairstyling|bun|braid|updo|hairdo)\b/.test(c)) return 'hairstyling';
-    if (isReel) return 'reel';
-    return 'bridal';
+  function getRegistry() {
+    return window.InstagramMediaRegistry || null;
   }
 
   function serviceForCategory(cat) {
-    return ({ bridal: 'Bridal Makeup', party: 'Party & Occasion Makeup', hairstyling: 'Hairstyling', reel: 'Bridal Makeup' })[cat] || 'Bridal Makeup';
+    var map = { bridal: 'Bridal Makeup', party: 'Party & Occasion Makeup', hairstyling: 'Hairstyling', draping: 'Saree Draping', photoshoot: 'Pre-Wedding & Photoshoot', reel: 'Bridal Makeup' };
+    return map[cat] || 'Bridal Makeup';
   }
 
-  function normalizePost(raw, i, cfg) {
-    const type = String(raw.media_type || raw.type || '').toLowerCase();
-    const isReel = type === 'video' || type === 'reel' || /\/reel\//.test(raw.permalink || raw.url || '');
-    const caption = String(raw.caption || raw.title || raw.text || '').trim();
-    const category = detectCategory(caption, raw.category, isReel);
-    const image = raw.media_url || raw.thumbnail_url || raw.image || raw.src || raw.thumbnail || cfg.profileImage;
-    const permalink = raw.permalink || raw.url || raw.link || cfg.profileUrl;
+  function normalize(item, cfg) {
+    var type = String(item.type || 'image').toLowerCase();
+    var isReel = type === 'reel' || type === 'video';
+    var poster = item.posterUrl || item.mediaUrl || cfg.profileImage;
+    var mediaUrl = item.mediaUrl || '';
+    // For reels, only treat as playable video if we have a real local/video file URL
+    var isPlayableVideo = isReel && /\.(mp4|webm|ogg)(\?|#|$)/i.test(mediaUrl);
     return {
-      id: raw.id || `ig-${i}`,
-      src: image,
-      thumb: raw.thumbnail_url || image,
-      alt: caption ? caption.slice(0, 120) : `Smart Looks Beauty Clinic on Instagram`,
-      caption: caption || 'Smart Looks Beauty Clinic',
-      category,
-      isReel,
-      permalink,
-      service: raw.service || serviceForCategory(category),
-      timestamp: raw.timestamp || raw.date || '',
+      id: item.id || item.slotId,
+      slotId: item.slotId || item.id,
+      type: isReel ? 'reel' : 'image',
+      isReel: isReel,
+      isPlayableVideo: isPlayableVideo,
+      category: item.category || 'bridal',
+      src: poster,
+      poster: poster,
+      videoUrl: isPlayableVideo ? mediaUrl : '',
+      alt: item.alt || item.caption || 'Smart Looks Beauty Clinic',
+      caption: item.caption || item.alt || 'Smart Looks Beauty Clinic',
+      permalink: item.instagramUrl || cfg.profileUrl,
+      service: item.service || serviceForCategory(item.category),
+      duration: item.duration || (isReel ? 'Reel' : '')
     };
-  }
-
-  async function fetchPosts(cfg) {
-    const { provider, url, accessToken, userId, limit } = cfg;
-    if (provider === 'behold' && url) {
-      const res = await fetch(url, { credentials: 'omit' });
-      if (!res.ok) throw new Error('Behold feed error ' + res.status);
-      const data = await res.json();
-      const list = Array.isArray(data) ? data : (data.posts || data.data || data.media || []);
-      return list.slice(0, limit).map((p, i) => normalizePost(p, i, cfg));
-    }
-    if (provider === 'graph' && accessToken && userId) {
-      const fields = 'id,caption,media_type,media_url,thumbnail_url,permalink,timestamp';
-      const endpoint = `https://graph.instagram.com/${encodeURIComponent(userId)}/media?fields=${encodeURIComponent(fields)}&limit=${limit}&access_token=${encodeURIComponent(accessToken)}`;
-      const res = await fetch(endpoint, { credentials: 'omit' });
-      if (!res.ok) throw new Error('Graph API error ' + res.status);
-      const data = await res.json();
-      return (Array.isArray(data.data) ? data.data : []).slice(0, limit).map((p, i) => normalizePost(p, i, cfg));
-    }
-    if ((provider === 'json' || provider === 'custom') && url) {
-      const res = await fetch(url, { credentials: 'omit' });
-      if (!res.ok) throw new Error('Feed error ' + res.status);
-      const data = await res.json();
-      const list = Array.isArray(data) ? data : (data.posts || data.data || data.items || data.media || []);
-      return list.slice(0, limit).map((p, i) => normalizePost(p, i, cfg));
-    }
-    // "elfsight" / "embed" providers are widget-based; use local curated posts for grid + open profile.
-    return null;
   }
 
   function buildWaUrl(cfg, message) {
     if (!cfg.whatsappEnabled) return null;
-    return `https://wa.me/${cfg.whatsappNumber}?text=${encodeURIComponent(message)}`;
-  }
-
-  function renderSkeleton(grid, count) {
-    grid.innerHTML = Array.from({ length: count }).map((_, i) => `
-      <div class="insta-card insta-skeleton" aria-hidden="true" style="--sk-delay:${i * 60}ms">
-        <div class="insta-skeleton-media"></div>
-        <div class="insta-skeleton-meta"><span class="insta-skeleton-line"></span><span class="insta-skeleton-line short"></span></div>
-      </div>`).join('');
+    return 'https://wa.me/' + cfg.whatsappNumber + '?text=' + encodeURIComponent(message);
   }
 
   function setStatus(text, isLive) {
-    const el = $('#insta-feed-status');
+    var el = $('#insta-feed-status');
     if (el) el.textContent = text;
-    const dot = document.querySelector('.insta-live-dot');
+    var dot = document.querySelector('.insta-live-dot');
     if (dot) dot.classList.toggle('is-fallback', !isLive);
   }
 
   function renderFallback(message, profileUrl, handle) {
-    const wrap = $('#insta-feed-fallback');
+    var wrap = $('#insta-feed-fallback');
     if (!wrap) return;
-    wrap.innerHTML = `
-      <div class="insta-fallback-note">
-        <span class="insta-fallback-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></span>
-        <p class="insta-fallback-text">${esc(message)}</p>
-        <a class="text-link" href="${esc(profileUrl)}" target="_blank" rel="noopener noreferrer"><span>Open @${esc(handle)}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>`;
+    wrap.innerHTML = '<div class="insta-fallback-note"><span class="insta-fallback-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></span><p class="insta-fallback-text">' + esc(message) + '</p><a class="text-link" href="' + esc(profileUrl) + '" target="_blank" rel="noopener noreferrer"><span>Open @' + esc(handle) + '</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>';
   }
 
   function observeReveals(scope) {
-    const items = $$('.reveal:not(.visible)', scope || document);
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduce || !('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('visible')); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); } });
+    var items = $$('.reveal:not(.visible)', scope || document);
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce || !('IntersectionObserver' in window)) { items.forEach(function (el) { el.classList.add('visible'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); } });
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
-    items.forEach(el => io.observe(el));
+    items.forEach(function (el) { io.observe(el); });
+  }
+
+  function trapFocus(e, container) {
+    if (e.key !== 'Tab') return;
+    var focusable = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', container)
+      .filter(function (el) { return !el.disabled && el.offsetParent !== null; });
+    if (!focusable.length) return;
+    var first = focusable[0];
+    var last = focusable[focusable.length - 1];
+    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   }
 
   function init(opts) {
-    const cfg = getConfig();
-    const grid = $('#gallery-grid');
-    const filterWrap = $('#gallery-filters');
+    var cfg = getConfig();
+    var grid = $('#gallery-grid');
+    var filterWrap = $('#gallery-filters');
     if (!grid) return;
 
-    // hydrate profile card
-    const set = (id, val) => { const el = $(id); if (el) el.textContent = val; };
-    set('#insta-handle', `@${cfg.handle}`);
+    // hydrate profile
+    var set = function (id, val) { var el = $(id); if (el) el.textContent = val; };
+    set('#insta-handle', '@' + cfg.handle);
     set('#insta-profile-name', cfg.profileName);
     set('#insta-profile-bio', cfg.bio);
-    set('#insta-posts-count', cfg.postsCount);
-    set('#insta-followers-count', cfg.followers);
-    const avatar = document.querySelector('.insta-avatar-img');
-    if (avatar && cfg.profileImage) { avatar.src = cfg.profileImage; avatar.alt = `${cfg.profileName} on Instagram`; }
+    var avatar = document.querySelector('.insta-avatar-img');
+    if (avatar && cfg.profileImage) { avatar.src = cfg.profileImage; avatar.alt = cfg.profileName + ' on Instagram'; }
 
-    renderSkeleton(grid, Math.min(cfg.limit || 6, 6));
+    var reg = getRegistry();
+    var rawItems = reg && reg.getWorkItems ? reg.getWorkItems() : [];
+    var items = rawItems.map(function (it) { return normalize(it, cfg); });
 
-    const state = { items: [], index: 0, visible: null };
+    // Deduplicate by slotId defensively (should already be unique)
+    var seen = {};
+    items = items.filter(function (it) {
+      var k = it.slotId || it.id;
+      if (seen[k]) { console.error('[InstagramFeed] Duplicate slot rendered:', k); return false; }
+      seen[k] = true; return true;
+    });
 
-    function render(items) {
-      state.items = items;
-      // filters
+    var state = { items: items, index: 0, visible: null };
+
+    function render(list) {
+      state.items = list;
       if (filterWrap) {
-        const hasReels = items.some(i => i.isReel);
-        const cats = CATEGORIES.filter(c => c.id === 'all' || (c.id === 'reel' ? hasReels : items.some(i => i.category === c.id)));
-        const finalCats = cats.length > 1 ? cats : CATEGORIES.filter(c => ['all', 'bridal', 'hairstyling', 'party', 'reel'].includes(c.id));
-        filterWrap.innerHTML = finalCats.map((c, i) => `<button class="filter-btn${i === 0 ? ' active' : ''}" type="button" data-filter="${esc(c.id)}">${esc(c.label)}</button>`).join('');
-        filterWrap.onclick = (e) => {
-          const btn = e.target.closest('.filter-btn');
+        var hasReels = list.some(function (i) { return i.isReel; });
+        var cats = CATEGORIES.filter(function (c) {
+          if (c.id === 'all') return true;
+          if (c.id === 'reel') return hasReels;
+          return list.some(function (i) { return i.category === c.id; });
+        });
+        if (cats.length < 2) cats = CATEGORIES.filter(function (c) { return c.id === 'all'; });
+        filterWrap.innerHTML = cats.map(function (c, i) {
+          return '<button class="filter-btn' + (i === 0 ? ' active' : '') + '" type="button" data-filter="' + esc(c.id) + '">' + esc(c.label) + '</button>';
+        }).join('');
+        filterWrap.onclick = function (e) {
+          var btn = e.target.closest('.filter-btn');
           if (!btn) return;
-          const filter = btn.dataset.filter || 'all';
-          $$('.filter-btn', filterWrap).forEach(b => b.classList.toggle('active', b === btn));
-          $$('.insta-card[data-category]', grid).forEach(card => {
-            const cat = card.dataset.category || 'all';
-            const isReel = card.dataset.reel === 'true';
-            const show = filter === 'all' || (filter === 'reel' ? isReel : cat === filter);
+          var filter = btn.dataset.filter || 'all';
+          $$('.filter-btn', filterWrap).forEach(function (b) { b.classList.toggle('active', b === btn); });
+          $$('.insta-card[data-category]', grid).forEach(function (card) {
+            var cat = card.dataset.category || 'all';
+            var isReel = card.dataset.reel === 'true';
+            var show = filter === 'all' || (filter === 'reel' ? isReel : cat === filter);
             card.hidden = !show;
             card.style.display = show ? '' : 'none';
+          });
+          $$('.insta-work-block', grid).forEach(function (block) {
+            var any = $$('.insta-card', block).some(function (c) { return !c.hidden && c.style.display !== 'none'; });
+            block.style.display = any ? '' : 'none';
           });
         };
       }
 
-      grid.innerHTML = items.map((item, i) => {
-        const cap = item.caption || 'Smart Looks Beauty Clinic';
-        const shortCap = cap.slice(0, 72) + (cap.length > 72 ? '…' : '');
-        return `
-      <article class="insta-card reveal" data-index="${i}" data-category="${esc(item.category)}" data-reel="${item.isReel ? 'true' : 'false'}">
-        <button class="insta-card-media" type="button" data-index="${i}" aria-label="Open post: ${esc(cap)}">
-          <img class="insta-card-image" src="${esc(item.thumb || item.src)}" alt="${esc(item.alt)}" loading="lazy" decoding="async" width="800" height="1000">
-          <div class="insta-card-overlay">
-            <span class="insta-card-overlay-top">
-              <span class="insta-card-type">${item.isReel ? 'Reel' : 'Post'}</span>
-              <span class="insta-card-ig" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></span>
-            </span>
-            <span class="insta-card-overlay-bottom">
-              <span class="insta-card-caption">${esc(shortCap)}</span>
-              <span class="insta-card-view">View on Instagram <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-            </span>
-          </div>
-        </button>
-        <div class="insta-card-foot">
-          <span class="insta-card-foot-label">${esc(item.service || serviceForCategory(item.category))}</span>
-          <a class="insta-card-foot-link" href="${esc(item.permalink)}" target="_blank" rel="noopener noreferrer" aria-label="View on Instagram">Instagram</a>
-        </div>
-      </article>`;
-      }).join('');
+      if (!list.length) {
+        grid.innerHTML = '<div class="insta-empty">Add unique reference photos/reels to <code>src/data/instagramMedia.js</code> (each with a unique <code>mediaUrl</code>/<code>instagramUrl</code> and <code>assignedSlot</code>).</div>';
+        return;
+      }
 
-      grid.onclick = (e) => {
+      function cardHtml(item, i) {
+        var cap = item.caption || 'Smart Looks Beauty Clinic';
+        var shortCap = cap.length > 72 ? cap.slice(0, 72) + '…' : cap;
+        var badge = item.isReel ? (item.duration || 'Reel') : 'Post';
+        var play = item.isReel ? '<span class="insta-play-badge" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(0,0,0,0.28)" stroke="rgba(255,255,255,0.9)" stroke-width="1.2"/><polygon points="10,8 16,12 10,16" fill="#fff"/></svg></span>' : '';
+        var cta = item.isReel ? 'Watch Reel' : 'View Post';
+        return '' +
+      '<article class="insta-card reveal" data-index="' + i + '" data-slot="' + esc(item.slotId) + '" data-category="' + esc(item.category) + '" data-reel="' + (item.isReel ? 'true' : 'false') + '">' +
+        '<button class="insta-card-media" type="button" data-index="' + i + '" aria-label="Open: ' + esc(cap) + '">' +
+          '<img class="insta-card-image" src="' + esc(item.poster || item.src) + '" alt="' + esc(item.alt) + '" loading="lazy" decoding="async" width="800" height="1000">' +
+          play +
+          '<div class="insta-card-overlay">' +
+            '<span class="insta-card-overlay-top">' +
+              '<span class="insta-card-type">' + esc(badge) + '</span>' +
+              '<span class="insta-card-ig" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none"><rect x="3" y="3" width="18" height="18" rx="5" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor"/></svg></span>' +
+            '</span>' +
+            '<span class="insta-card-overlay-bottom">' +
+              '<span class="insta-card-caption">' + esc(shortCap) + '</span>' +
+              '<span class="insta-card-view">' + cta + ' <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>' +
+            '</span>' +
+          '</div>' +
+        '</button>' +
+        '<div class="insta-card-foot">' +
+          '<span class="insta-card-foot-label">' + esc(item.service || serviceForCategory(item.category)) + '</span>' +
+          '<a class="insta-card-foot-link" href="' + esc(item.permalink) + '" target="_blank" rel="noopener noreferrer" aria-label="Open on Instagram">Instagram</a>' +
+        '</div>' +
+      '</article>';
+      }
+
+      var reels = list.map(function (item, i) { return { item: item, i: i }; }).filter(function (x) { return x.item.isReel; });
+      var posts = list.map(function (item, i) { return { item: item, i: i }; }).filter(function (x) { return !x.item.isReel; });
+      var html = '';
+      if (posts.length) {
+        html += '<div class="insta-work-block" data-block="posts"><div class="insta-work-block-head"><p class="insta-work-block-title">Signature Posts</p><span class="insta-work-block-count">' + posts.length + ' photo' + (posts.length === 1 ? '' : 's') + '</span></div><div class="insta-feed-grid insta-feed-grid-posts">' + posts.map(function (x) { return cardHtml(x.item, x.i); }).join('') + '</div></div>';
+      }
+      if (reels.length) {
+        html += '<div class="insta-work-block" data-block="reels"><div class="insta-work-block-head"><p class="insta-work-block-title">Reels</p><span class="insta-work-block-count">' + reels.length + ' video' + (reels.length === 1 ? '' : 's') + '</span></div><div class="insta-feed-grid insta-feed-grid-reels">' + reels.map(function (x) { return cardHtml(x.item, x.i); }).join('') + '</div></div>';
+      }
+      if (!reels.length && !posts.length) {
+        html = '<div class="insta-empty">No items.</div>';
+      }
+      grid.innerHTML = html;
+
+      grid.onclick = function (e) {
         if (e.target.closest('.insta-card-foot-link')) return;
-        const btn = e.target.closest('.insta-card-media');
+        var btn = e.target.closest('.insta-card-media');
         if (!btn) return;
-        const idx = Number(btn.dataset.index);
+        var idx = Number(btn.dataset.index);
         if (Number.isNaN(idx)) return;
-        const visible = $$('.insta-card[data-index]', grid).filter(el => !el.hidden && el.style.display !== 'none');
-        state.visible = visible.map(el => Number(el.dataset.index));
+        var visible = $$('.insta-card[data-index]', grid).filter(function (el) { return !el.hidden && el.style.display !== 'none'; });
+        state.visible = visible.map(function (el) { return Number(el.dataset.index); });
         openLightbox(idx);
       };
 
@@ -231,23 +231,34 @@
     }
 
     function renderLightbox() {
-      const item = state.items[state.index];
+      var item = state.items[state.index];
       if (!item) return;
-      const list = state.visible && state.visible.length ? state.visible : state.items.map((_, i) => i);
-      const pos = list.indexOf(state.index);
-      const img = $('#lightbox-image');
-      const caption = $('#lightbox-caption');
-      const counter = $('#lightbox-counter');
-      if (img) { img.onerror = null; img.src = item.src; img.alt = item.alt || 'Instagram image'; }
+      var list = (state.visible && state.visible.length) ? state.visible : state.items.map(function (_, i) { return i; });
+      var pos = list.indexOf(state.index);
+      var wrap = $('#lightbox-media-wrap');
+      var caption = $('#lightbox-caption');
+      var counter = $('#lightbox-counter');
+      var igBtn = $('#lightbox-ig-btn');
+      var igLabel = $('#lightbox-ig-label');
+      if (wrap) {
+        if (item.isPlayableVideo && item.videoUrl) {
+          wrap.innerHTML = '<video class="lightbox-video" id="lightbox-video" controls playsinline preload="metadata" poster="' + esc(item.poster) + '"><source src="' + esc(item.videoUrl) + '">Your browser does not support video.</video>';
+          var v = $('#lightbox-video');
+          if (v) { v.play().catch(function () {}); }
+        } else {
+          wrap.innerHTML = '<img class="lightbox-image" id="lightbox-image" src="' + esc(item.src) + '" alt="' + esc(item.alt) + '" width="1200" height="900">' +
+            (item.isReel ? '<a class="lightbox-reel-open" href="' + esc(item.permalink) + '" target="_blank" rel="noopener noreferrer"><span class="lightbox-reel-play" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="rgba(0,0,0,0.28)" stroke="#fff" stroke-width="1.2"/><polygon points="10,8 16,12 10,16" fill="#fff"/></svg></span><span>Play on Instagram</span></a>' : '');
+        }
+      }
       if (caption) caption.textContent = item.caption || 'Smart Looks Beauty Clinic';
-      if (counter) counter.textContent = `${(pos < 0 ? 0 : pos) + 1} / ${list.length}`;
-      const igBtn = $('#lightbox-ig-btn');
+      if (counter) counter.textContent = ((pos < 0 ? 0 : pos) + 1) + ' / ' + list.length;
       if (igBtn) igBtn.href = item.permalink || cfg.profileUrl;
-      const bookBtn = $('#lightbox-book-btn');
+      if (igLabel) igLabel.textContent = item.isReel ? 'Open Reel on Instagram' : 'View on Instagram';
+      var bookBtn = $('#lightbox-book-btn');
       if (bookBtn) {
-        const service = item.service || serviceForCategory(item.category);
-        const msg = `Hello Smart Looks Beauty Clinic! I saw this look on Instagram (${item.permalink || cfg.profileUrl}) and would like to book ${service}. Please share availability.`;
-        const wa = buildWaUrl(cfg, msg);
+        var service = item.service || serviceForCategory(item.category);
+        var msg = 'Hello Smart Looks Beauty Clinic! I saw this look on Instagram (' + (item.permalink || cfg.profileUrl) + ') and would like to book ' + service + '. Please share availability.';
+        var wa = buildWaUrl(cfg, msg);
         if (wa) {
           bookBtn.href = wa;
           bookBtn.onclick = null;
@@ -255,117 +266,93 @@
           bookBtn.rel = 'noopener noreferrer';
         } else {
           bookBtn.href = '#appointment';
-          bookBtn.onclick = (ev) => { ev.preventDefault(); closeLightbox(); prefillAndScroll(service); };
+          bookBtn.onclick = function (ev) { ev.preventDefault(); closeLightbox(); prefillAndScroll(service); };
         }
         bookBtn.dataset.service = service;
       }
     }
 
+    function stopLightboxMedia() {
+      var v = $('#lightbox-video');
+      if (v && !v.paused) { try { v.pause(); } catch (e) {} }
+    }
+
     function openLightbox(index) {
       state.index = index;
       renderLightbox();
-      const lb = $('#lightbox');
+      var lb = $('#lightbox');
       if (!lb) return;
       lb.classList.add('open');
       lb.setAttribute('aria-hidden', 'false');
       document.body.classList.add('lb-open');
-      window.requestAnimationFrame(() => { const c = $('#lightbox-close'); if (c) c.focus({ preventScroll: true }); });
+      window.requestAnimationFrame(function () { var c = $('#lightbox-close'); if (c) c.focus({ preventScroll: true }); });
     }
     function closeLightbox() {
-      const lb = $('#lightbox');
+      var lb = $('#lightbox');
       if (!lb || !lb.classList.contains('open')) return;
+      stopLightboxMedia();
       lb.classList.remove('open');
       lb.setAttribute('aria-hidden', 'true');
       document.body.classList.remove('lb-open');
-      const origin = document.querySelector(`.insta-card-media[data-index="${state.index}"]`);
+      var origin = document.querySelector('.insta-card-media[data-index="' + state.index + '"]');
       if (origin) origin.focus({ preventScroll: true });
     }
     function step(dir) {
-      const list = state.visible && state.visible.length ? state.visible : state.items.map((_, i) => i);
-      const pos = list.indexOf(state.index);
+      var list = (state.visible && state.visible.length) ? state.visible : state.items.map(function (_, i) { return i; });
+      var pos = list.indexOf(state.index);
       state.index = list[((pos < 0 ? 0 : pos) + dir + list.length) % list.length];
+      stopLightboxMedia();
       renderLightbox();
     }
     function prefillAndScroll(serviceName) {
       if (opts && typeof opts.prefillService === 'function') { opts.prefillService(serviceName); opts.scrollToAppointment(); return; }
-      const select = $('#service-select');
+      var select = $('#service-select');
       if (select && serviceName) {
-        const match = Array.from(select.options).find(o => o.value.toLowerCase() === serviceName.toLowerCase());
+        var match = Array.from(select.options).find(function (o) { return o.value.toLowerCase() === serviceName.toLowerCase(); });
         if (match) { select.value = match.value; select.dispatchEvent(new Event('change', { bubbles: true })); }
       }
-      const target = $('#appointment');
+      var target = $('#appointment');
       if (target) {
-        const headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 84;
-        const top = target.getBoundingClientRect().top + window.scrollY - headerH + 2;
-        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var headerH = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-h'), 10) || 84;
+        var top = target.getBoundingClientRect().top + window.scrollY - headerH + 2;
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         window.scrollTo({ top: Math.max(top, 0), behavior: reduce ? 'auto' : 'smooth' });
         history.pushState(null, '', '#appointment');
       }
     }
 
-    // wire lightbox controls (idempotent)
-    const lb = $('#lightbox');
+    var lb = $('#lightbox');
     if (lb && !lb.dataset.igWired) {
       lb.dataset.igWired = 'true';
       $('#lightbox-close').addEventListener('click', closeLightbox);
       $('#lightbox-backdrop').addEventListener('click', closeLightbox);
-      $('#lightbox-prev').addEventListener('click', () => step(-1));
-      $('#lightbox-next').addEventListener('click', () => step(1));
-      document.addEventListener('keydown', (e) => {
+      $('#lightbox-prev').addEventListener('click', function () { step(-1); });
+      $('#lightbox-next').addEventListener('click', function () { step(1); });
+      document.addEventListener('keydown', function (e) {
         if (!lb.classList.contains('open')) return;
         if (e.key === 'Escape') closeLightbox();
         if (e.key === 'ArrowLeft') step(-1);
         if (e.key === 'ArrowRight') step(1);
         trapFocus(e, lb);
       });
-      let touchStartX = 0;
-      lb.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
-      lb.addEventListener('touchend', (e) => {
-        const diff = touchStartX - e.changedTouches[0].clientX;
+      var touchStartX = 0;
+      lb.addEventListener('touchstart', function (e) { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+      lb.addEventListener('touchend', function (e) {
+        var diff = touchStartX - e.changedTouches[0].clientX;
         if (Math.abs(diff) > 45) step(diff > 0 ? 1 : -1);
       }, { passive: true });
     }
 
-    // expose for external refresh
-    window.SmartLooksInstagram = { refresh: load, getState: () => state, getConfig };
-
-    async function load() {
-      renderSkeleton(grid, Math.min(cfg.limit || 6, 6));
-      let items = null;
-      let live = false;
-      try {
-        items = await fetchPosts(cfg);
-        if (items && items.length) live = true;
-      } catch (err) {
-        console.warn('Instagram feed unavailable, using fallback.', err);
-        items = null;
-      }
-      if (!items || !items.length) {
-        const fallback = (cfg.posts.length ? cfg.posts : ((window.BUSINESS || {}).gallery || [])).map((p, i) => normalizePost(p, i, cfg));
-        render(fallback);
-        setStatus('Curated highlights', false);
-        renderFallback('Showing curated Instagram highlights. Connect a live feed in src/config/business.js (instagramFeed.provider/url/token) for real-time posts.', cfg.profileUrl, cfg.handle);
-      } else {
-        render(items);
-        setStatus('Live from Instagram', true);
-        const wrap = $('#insta-feed-fallback');
-        if (wrap) wrap.innerHTML = '';
-      }
+    window.SmartLooksInstagram = { refresh: function () { render(items); }, getState: function () { return state; }, getConfig: getConfig };
+    render(items);
+    if (items.length) {
+      setStatus('Curated highlights', false);
+      renderFallback('Real-time API not connected. Showing unique portfolio items from the media registry.', cfg.profileUrl, cfg.handle);
+    } else {
+      setStatus('Add media', false);
+      renderFallback('No work items yet. Add unique reference photos/reels to src/data/instagramMedia.js (no duplicate mediaUrl/instagramUrl).', cfg.profileUrl, cfg.handle);
     }
-
-    load();
   }
 
-  function trapFocus(e, container) {
-    if (e.key !== 'Tab') return;
-    const focusable = $$('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])', container)
-      .filter(el => !el.disabled && el.offsetParent !== null);
-    if (!focusable.length) return;
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
-
-  window.InstagramFeed = { init, fetchPosts, getConfig };
+  window.InstagramFeed = { init: init, getConfig: getConfig };
 })();
