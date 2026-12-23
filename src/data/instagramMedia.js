@@ -23,8 +23,8 @@
 
     // --- BRIDAL EXPERIENCE / TESTIMONIAL (1 unique slot) ---
     { id: 'bridal-experience-photo', slotId: 'bridal-experience-photo', assignedSlot: 'testimonial-photo-1', section: 'testimonials', type: 'image', category: 'bridal',
-      mediaUrl: './assets/images/bridal-experience.jpg', posterUrl: '', instagramUrl: '',
-      alt: 'Beautiful bride after makeup at Smart Looks Beauty Clinic, Vizianagaram', caption: 'Client bridal experience', service: 'Bridal Makeup' },
+      mediaUrl: './assets/images/instagram/ref-DRMSiZWjygz.jpg', posterUrl: '', instagramUrl: '',
+      alt: 'Real Smart Looks client transformation in Vizianagaram', caption: 'Client bridal experience', service: 'Bridal Makeup' },
 
     // --- SERVICES 01-05 (5 unique slots) ---
     { id: 'service-bridal', slotId: 'service-bridal', assignedSlot: 'service-01', section: 'services', type: 'image', category: 'bridal',
@@ -57,7 +57,7 @@
       mediaUrl: './assets/images/instagram/ref-DU4sAAvD0wB.jpg', posterUrl: '', instagramUrl: 'https://www.instagram.com/p/DU4sAAvD0wB/',
       alt: 'Bridal beauty look by Smart Looks Beauty Clinic', caption: 'Bridal beauty crafted for your special day.', service: 'Bridal Makeup' },
     { id: 'post-DRMSiZWjygz', slotId: 'work-5', assignedSlot: 'work-reel-2', section: 'reels', type: 'reel', category: 'hairstyling',
-      mediaUrl: '', posterUrl: './assets/images/instagram/ref-DRMSiZWjygz.jpg', instagramUrl: 'https://www.instagram.com/p/DRMSiZWjygz/',
+      mediaUrl: '', posterUrl: './assets/images/placeholders/reel-hair.svg', instagramUrl: 'https://www.instagram.com/p/DRMSiZWjygz/',
       alt: 'Real client transformation reel by Smart Looks Beauty Clinic', caption: 'A graceful real-client transformation by Smart Looks.', service: 'Hairstyling', duration: 'Reel' }
   ];
 
