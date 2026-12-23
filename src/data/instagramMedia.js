@@ -20,10 +20,6 @@
       mediaUrl: './assets/images/placeholders/hero-hair.svg', posterUrl: '', instagramUrl: '',
       alt: 'Hairstyling look by Smart Looks Beauty Clinic', caption: 'Hair Styling', service: 'Hairstyling' },
 
-    // --- EXPERIENCE / ABOUT (1 unique slot) ---
-    { id: 'experience-highlight', slotId: 'experience-highlight', assignedSlot: 'about-1', section: 'about', type: 'image', category: 'bridal',
-      mediaUrl: './assets/images/placeholders/exp-bridal-glow.svg', posterUrl: '', instagramUrl: '',
-      alt: 'Smart Looks bridal beauty experience in Vizianagaram', caption: 'The Smart Looks experience', service: 'Bridal Makeup' },
 
     // --- BRIDAL EXPERIENCE / TESTIMONIAL (1 unique slot) ---
     { id: 'bridal-experience-photo', slotId: 'bridal-experience-photo', assignedSlot: 'testimonial-photo-1', section: 'testimonials', type: 'image', category: 'bridal',

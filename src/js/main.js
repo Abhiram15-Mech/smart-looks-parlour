@@ -101,12 +101,6 @@
       }
     });
 
-    const exp = reg.getBySlot ? reg.getBySlot('experience-highlight') : null;
-    const expImg = $('#experience-media');
-    if (exp && expImg) {
-      expImg.src = exp.mediaUrl || exp.posterUrl || expImg.src;
-      expImg.alt = exp.alt || expImg.alt;
-    }
   }
 
   // ---------- HYDRATE FROM CONFIG ----------
