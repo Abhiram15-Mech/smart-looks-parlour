@@ -277,6 +277,48 @@
       src: './public/media/work/work-16.jpg',
       alt: 'Bridal styling with family at the studio by Smart Looks Beauty Clinic',
       instagramUrl: PROFILE_URL, aspect: '4 / 5', objectPosition: '50% 25%', kind: 'Post'
+    },
+    {
+      id: 'work-41', slot: 'work-41', section: 'work', category: 'bridal', tags: ['bridal', 'makeup', 'hairstyles'],
+      src: './public/media/work/work-41.jpg',
+      alt: 'Collage of bridal looks in pink and gold silk saree with floral braid by Smart Looks Beauty Clinic',
+      instagramUrl: PROFILE_URL, aspect: '4 / 5', objectPosition: '50% 25%', kind: 'Post'
+    },
+    {
+      id: 'work-42', slot: 'work-42', section: 'work', category: 'draping', tags: ['draping', 'bridal'],
+      src: './public/media/work/work-42.jpg',
+      alt: 'Bridal look in teal silk saree with traditional draping by Smart Looks Beauty Clinic',
+      instagramUrl: PROFILE_URL, aspect: '4 / 5', objectPosition: '50% 25%', kind: 'Post'
+    },
+    {
+      id: 'work-43', slot: 'work-43', section: 'work', category: 'bridal', tags: ['bridal'],
+      src: './public/media/work/work-43.jpg',
+      alt: 'Elegant bridal portrait in golden silk saree outdoors by Smart Looks Beauty Clinic',
+      instagramUrl: PROFILE_URL, aspect: '4 / 5', objectPosition: '50% 25%', kind: 'Post'
+    },
+    {
+      id: 'work-44', slot: 'work-44', section: 'work', category: 'bridal', tags: ['bridal'],
+      src: './public/media/work/work-44.jpg',
+      alt: 'Golden silk saree bridal look in natural light by Smart Looks Beauty Clinic',
+      instagramUrl: PROFILE_URL, aspect: '4 / 5', objectPosition: '50% 25%', kind: 'Post'
+    },
+    {
+      id: 'work-45', slot: 'work-45', section: 'work', category: 'makeup', tags: ['makeup', 'bridal'],
+      src: './public/media/work/work-45.jpg',
+      alt: 'Close-up bridal makeup look in golden saree by Smart Looks Beauty Clinic',
+      instagramUrl: PROFILE_URL, aspect: '4 / 5', objectPosition: '50% 25%', kind: 'Post'
+    },
+    {
+      id: 'work-46', slot: 'work-46', section: 'work', category: 'draping', tags: ['draping', 'bridal'],
+      src: './public/media/work/work-46.jpg',
+      alt: 'Yellow and green silk saree draping with pink border by Smart Looks Beauty Clinic',
+      instagramUrl: PROFILE_URL, aspect: '4 / 5', objectPosition: '50% 25%', kind: 'Post'
+    },
+    {
+      id: 'work-47', slot: 'work-47', section: 'work', category: 'makeup', tags: ['makeup'],
+      src: './public/media/work/work-47.jpg',
+      alt: 'Close-up party makeup look with nose ring jewellery by Smart Looks Beauty Clinic',
+      instagramUrl: PROFILE_URL, aspect: '4 / 5', objectPosition: '50% 25%', kind: 'Post'
     }
   ];
 
