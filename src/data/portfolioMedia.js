@@ -179,13 +179,13 @@
     {
       id: 'work-13', slot: 'work-13', section: 'work', category: 'bridal', tags: ['bridal'],
       src: './public/media/work/work-13.jpg',
-      alt: 'Traditional couple look with bridal styling by Smart Looks Beauty Clinic',
+      alt: 'Bridal portrait in yellow silk saree with gold jewellery outdoors by Smart Looks Beauty Clinic',
       instagramUrl: PROFILE_URL, aspect: '4 / 5', objectPosition: '50% 25%', kind: 'Post'
     },
     {
       id: 'work-14', slot: 'work-14', section: 'work', category: 'bridal', tags: ['bridal'],
       src: './public/media/work/work-14.jpg',
-      alt: 'Elegant pink bridal look for the evening ceremony by Smart Looks Beauty Clinic',
+      alt: 'Bridal look in yellow silk saree adjusting earrings by a mirror by Smart Looks Beauty Clinic',
       instagramUrl: PROFILE_URL, aspect: '4 / 5', objectPosition: '50% 25%', kind: 'Post'
     },
     {
