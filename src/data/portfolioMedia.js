@@ -5,13 +5,13 @@
 
   var MEDIA = [
     {
-      id: 'hero-bridal-floral',
+      id: 'hero-blue-saree',
       slot: 'hero-primary',
       section: 'hero',
       category: 'bridal',
       tags: ['bridal', 'hairstyles'],
-      src: './public/media/work/hero-bridal-floral.jpg',
-      alt: 'Bridal floral hair and makeup look crafted by Smart Looks Beauty Clinic in Vizianagaram',
+      src: './public/media/work/hero-blue-saree.jpg',
+      alt: 'Bridal look in blue silk saree with gold jewellery by Smart Looks Beauty Clinic in Vizianagaram',
       instagramUrl: PROFILE_URL,
       aspect: '9 / 16',
       objectPosition: '50% 25%'
@@ -324,6 +324,24 @@
       id: 'work-37', slot: 'work-37', section: 'work', category: 'draping', tags: ['draping'],
       src: './public/media/work/work-37.jpg',
       alt: 'Purple and gold silk saree draping look by Smart Looks Beauty Clinic',
+      instagramUrl: PROFILE_URL, aspect: '4 / 5', objectPosition: '50% 25%', kind: 'Post'
+    },
+    {
+      id: 'work-38', slot: 'work-38', section: 'work', category: 'bridal', tags: ['bridal', 'makeup'],
+      src: './public/media/work/work-38.jpg',
+      alt: 'Bridal look in blue silk saree behind floral garland by Smart Looks Beauty Clinic',
+      instagramUrl: PROFILE_URL, aspect: '4 / 5', objectPosition: '50% 25%', kind: 'Post'
+    },
+    {
+      id: 'work-39', slot: 'work-39', section: 'work', category: 'makeup', tags: ['makeup', 'bridal'],
+      src: './public/media/work/work-39.jpg',
+      alt: 'Close-up bridal eye makeup in green saree by Smart Looks Beauty Clinic',
+      instagramUrl: PROFILE_URL, aspect: '4 / 5', objectPosition: '50% 25%', kind: 'Post'
+    },
+    {
+      id: 'work-40', slot: 'work-40', section: 'work', category: 'bridal', tags: ['bridal', 'draping'],
+      src: './public/media/work/work-40.jpg',
+      alt: 'Bridal portrait in maroon silk saree with jasmine flowers by Smart Looks Beauty Clinic',
       instagramUrl: PROFILE_URL, aspect: '4 / 5', objectPosition: '50% 25%', kind: 'Post'
     }
   ];
