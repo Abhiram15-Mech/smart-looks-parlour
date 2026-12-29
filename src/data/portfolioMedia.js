@@ -5,13 +5,13 @@
 
   var MEDIA = [
     {
-      id: 'hero-blue-saree',
+      id: 'hero-blue-garland',
       slot: 'hero-primary',
       section: 'hero',
       category: 'bridal',
       tags: ['bridal', 'hairstyles'],
-      src: './public/media/work/hero-blue-saree.jpg',
-      alt: 'Bridal look in blue silk saree with gold jewellery by Smart Looks Beauty Clinic in Vizianagaram',
+      src: './public/media/work/hero-blue-garland.jpg',
+      alt: 'Bridal look in blue silk saree behind a floral garland by Smart Looks Beauty Clinic in Vizianagaram',
       instagramUrl: PROFILE_URL,
       aspect: '9 / 16',
       objectPosition: '50% 25%'
@@ -329,7 +329,7 @@
     {
       id: 'work-38', slot: 'work-38', section: 'work', category: 'bridal', tags: ['bridal', 'makeup'],
       src: './public/media/work/work-38.jpg',
-      alt: 'Bridal look in blue silk saree behind floral garland by Smart Looks Beauty Clinic',
+      alt: 'Bridal look in blue silk saree with gold jewellery and henna by Smart Looks Beauty Clinic',
       instagramUrl: PROFILE_URL, aspect: '4 / 5', objectPosition: '50% 25%', kind: 'Post'
     },
     {
