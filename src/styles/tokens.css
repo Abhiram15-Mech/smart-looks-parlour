@@ -1,16 +1,16 @@
 :root {
-  --bg: #f9f0f5;
-  --bg-secondary: #f3e6f0;
-  --surface: #fffdfc;
-  --surface-soft: #fdf5f7;
-  --ink: #3a1d43;
-  --ink-muted: #6b526f;
+  --bg: #faf2f0;
+  --bg-secondary: #f6e9ec;
+  --surface: #fffdfd;
+  --surface-soft: #f6e9ec;
+  --ink: #2b1e22;
+  --ink-muted: #5b464c;
   --pill: #cbb6ea;
   --pill-ink: #2d1735;
   --rose: #e58fb6;
   --rose-deep: #b84d7e;
   --gold: #d49b4b;
-  --hairline: #e8d7e4;
+  --hairline: #ead5da;
   --glass: rgba(255, 253, 252, 0.72);
   --glass-border: rgba(255, 255, 255, 0.65);
   --shadow-soft: 0 18px 48px rgba(58, 29, 67, 0.08);

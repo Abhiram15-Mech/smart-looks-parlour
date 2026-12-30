@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Smart Looks Beauty Clinic logo">
+  <defs>
+    <linearGradient id="goldRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9a6b1f"/><stop offset="35%" stop-color="#c89b3c"/>
+      <stop offset="65%" stop-color="#9a6b1f"/><stop offset="100%" stop-color="#c89b3c"/>
+    </linearGradient>
+  </defs>
+
+  <!-- backing disc + metallic gold ring -->
+  <circle cx="120" cy="120" r="114" fill="#fffdfd"/>
+  <circle cx="120" cy="120" r="111" fill="none" stroke="url(#goldRing)" stroke-width="7"/>
+  <circle cx="120" cy="120" r="103" fill="none" stroke="#e2c9cf" stroke-width="1.5"/>
+
+  <!-- crowned profile, enlarged for small sizes -->
+  <g transform="translate(-69,8) scale(1.55)">
+    <g fill="#24171d">
+      <path d="M108 42 L112 28 L119 37 L124 25 L129 37 L136 28 L139 43 Q124 49 108 42 Z"/>
+      <circle cx="112" cy="25" r="2.4"/><circle cx="124" cy="22" r="2.6"/><circle cx="136" cy="25" r="2.4"/>
+    </g>
+    <path d="M124 46 Q138 48 141 60 Q142 66 139 70 L144 76 Q145 79 142 80 L141 86 Q140 92 134 94 Q126 96 122 90 Q118 84 120 74 Q117 66 118 56 Q119 49 124 46 Z" fill="#f6ecd9" stroke="#24171d" stroke-width="2.2"/>
+    <path d="M127 43 Q107 43 101 60 Q96 75 103 87 Q109 98 119 104 Q111 93 115 82 Q107 76 109 63 Q111 49 127 43 Z" fill="#24171d"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M122 52 Q110 60 111 73 Q112 85 120 93" stroke="#c89b3c" stroke-width="2.4"/>
+      <path d="M116 62 Q111 74 116 86" stroke="#e6c36a" stroke-width="2"/>
+      <path d="M119 103 Q116 112 123 116 Q130 119 134 113" stroke="#24171d" stroke-width="2.6"/>
+    </g>
+  </g>
+</svg>

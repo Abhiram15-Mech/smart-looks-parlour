@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" role="img" aria-label="Smart Looks Beauty Clinic logo">
+  <defs>
+    <linearGradient id="goldRing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9a6b1f"/><stop offset="35%" stop-color="#c89b3c"/>
+      <stop offset="65%" stop-color="#9a6b1f"/><stop offset="100%" stop-color="#c89b3c"/>
+    </linearGradient>
+    <linearGradient id="scriptGold" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#9a6b1f"/><stop offset="55%" stop-color="#24171d"/><stop offset="100%" stop-color="#9a6b1f"/>
+    </linearGradient>
+  </defs>
+
+  <!-- disc + metallic gold ring -->
+  <circle cx="120" cy="120" r="114" fill="#fffdfd"/>
+  <circle cx="120" cy="120" r="111" fill="none" stroke="url(#goldRing)" stroke-width="7"/>
+  <circle cx="120" cy="120" r="103" fill="none" stroke="#e2c9cf" stroke-width="1.5"/>
+
+  <!-- crown -->
+  <g fill="#2e2a26">
+    <path d="M108 42 L112 28 L119 37 L124 25 L129 37 L136 28 L139 43 Q124 49 108 42 Z"/>
+    <circle cx="112" cy="25" r="2.4"/><circle cx="124" cy="22" r="2.6"/><circle cx="136" cy="25" r="2.4"/>
+  </g>
+
+  <!-- crowned woman profile: face + flowing hair -->
+  <path d="M124 46 Q138 48 141 60 Q142 66 139 70 L144 76 Q145 79 142 80 L141 86 Q140 92 134 94 Q126 96 122 90 Q118 84 120 74 Q117 66 118 56 Q119 49 124 46 Z" fill="#f6ecd9" stroke="#2e2a26" stroke-width="2"/>
+  <path d="M127 43 Q107 43 101 60 Q96 75 103 87 Q109 98 119 104 Q111 93 115 82 Q107 76 109 63 Q111 49 127 43 Z" fill="#2a2521"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M122 52 Q110 60 111 73 Q112 85 120 93" stroke="#c9a84c" stroke-width="2.2"/>
+    <path d="M116 62 Q111 74 116 86" stroke="#e6c877" stroke-width="1.8"/>
+    <path d="M119 103 Q116 112 123 116 Q130 119 134 113" stroke="#2a2521" stroke-width="2.4"/>
+  </g>
+
+  <!-- main script -->
+  <text x="118" y="139" text-anchor="middle" font-family="'Brush Script MT','Segoe Script','Lucida Handwriting','Apple Chancery',cursive" font-size="31" font-style="italic" fill="url(#scriptGold)">Smart Looks</text>
+  <!-- leaf accent beside final s -->
+  <path d="M188 114 q9-7 15-5 q-1 8-7 13 q-6 4-11 1 q1-6 3-9 Z" fill="#7a8b3d"/>
+  <path d="M186 123 q6-6 14-11" stroke="#fdf8f0" stroke-width="1.3" fill="none" stroke-linecap="round"/>
+
+  <!-- subtitle script -->
+  <text x="120" y="164" text-anchor="middle" font-family="'Brush Script MT','Segoe Script','Lucida Handwriting','Apple Chancery',cursive" font-size="21" font-style="italic" fill="#33291d">Beauty Clinic</text>
+
+  <!-- divider with centre dot -->
+  <line x1="54" y1="176" x2="110" y2="176" stroke="#33291d" stroke-width="1.8"/>
+  <line x1="130" y1="176" x2="186" y2="176" stroke="#33291d" stroke-width="1.8"/>
+  <circle cx="120" cy="176" r="3" fill="#a8893a"/>
+
+  <!-- tagline -->
+  <text x="120" y="193" text-anchor="middle" font-family="'Segoe UI',Arial,Helvetica,sans-serif" font-size="10" font-weight="600" letter-spacing="0.2" fill="#3c3423">Beauty | Skin | Hair | Makeup</text>
+</svg>

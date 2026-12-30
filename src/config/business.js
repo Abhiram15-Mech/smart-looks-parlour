@@ -12,6 +12,9 @@ window.BUSINESS = {
   // Official WhatsApp number provided by owner (confirmed in project instructions).
   phoneDisplay: "+91 83281 52044",
   phoneE164: "+918328152044",
+  // Secondary contact number (call only; WhatsApp stays on the primary number above).
+  secondaryPhoneDisplay: "+91 99851 31990",
+  secondaryPhoneE164: "+919985131990",
   // WhatsApp uses the official business number. Set to "" to disable WhatsApp links.
   whatsappNumber: "918328152044",
   whatsappEnabled: true,

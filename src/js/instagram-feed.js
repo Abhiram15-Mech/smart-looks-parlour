@@ -34,6 +34,9 @@
     if (!reg) return [];
     var items = reg.getBySection ? reg.getBySection('work') : reg.items.filter(function (m) { return m.section === 'work'; });
     return items.map(function (m) {
+      if (!m.src || !m.category) {
+        console.warn('[PortfolioMedia] Work item missing src/category (kept, not dropped):', m.id || m.slot || m);
+      }
       return {
         id: m.id, src: m.src, alt: m.alt, category: m.category,
         tags: m.tags || [m.category], kind: m.kind || 'Post',

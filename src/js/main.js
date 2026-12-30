@@ -111,6 +111,12 @@
       const el = $(id);
       if (el) { el.textContent = phoneDisplay; el.setAttribute('href', telHref); }
     });
+    const secondaryPhoneDisplay = BUSINESS.secondaryPhoneDisplay || '+91 99851 31990';
+    const secondaryTelHref = `tel:${(BUSINESS.secondaryPhoneE164 || '+919985131990').replace(/\s/g, '')}`;
+    ['#footer-phone-2', '#appointment-phone-2'].forEach(id => {
+      const el = $(id);
+      if (el) { el.textContent = secondaryPhoneDisplay; el.setAttribute('href', secondaryTelHref); }
+    });
 
     // address
     const addr = BUSINESS.address;
